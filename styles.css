@@ -498,9 +498,10 @@ section[id], main[id], .card[id], .deals[id] { scroll-margin-top: 84px; }
 .modal-badge{display:inline-block;background:#cc0c39;color:#fff;font-weight:800;font-size:12px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-bottom:12px}
 .modal-card h2{margin:0 0 8px;font-size:26px;color:#0f1111}
 .modal-card p{margin:0 0 16px;line-height:1.55;color:#333}
-.modal-form{flex-direction:column}
-.modal-form input[type=email]{border-color:#d5d9d9;width:100%;box-sizing:border-box}
-.modal-form .btn{width:100%}
+.modal-form{flex-direction:column;flex-wrap:nowrap}
+.modal-form input[type=email]{border-color:#d5d9d9;width:100%;box-sizing:border-box;flex:0 0 auto;height:48px;min-height:48px;max-height:48px}
+.modal-form .btn{width:100%;flex:0 0 auto;height:48px;min-height:48px}
+.modal-form .subscribe-msg{flex:0 0 auto}
 .modal-form .subscribe-msg{color:#067d62}
 .modal-close{position:absolute;top:8px;right:10px;background:none;border:none;font-size:30px;line-height:1;cursor:pointer;color:#565959;padding:6px 10px}
 .modal-small{font-size:13px;color:#565959;margin:14px 0 0!important;text-align:center}
