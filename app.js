@@ -456,7 +456,7 @@ if (typeof module !== "undefined" && module.exports) {
    2) Subscribe endpoint: paste your free Formspree (formspree.io) or Buttondown
       form endpoint between the quotes below. While empty, subscribing opens a
       pre-filled email to ecombytafo@gmail.com instead (still functional). */
-var SUBSCRIBE_ENDPOINT = "";
+var SUBSCRIBE_ENDPOINT = "https://formspree.io/f/xbgyqbjr";
 
 function trackEvent(name) {
   try {
