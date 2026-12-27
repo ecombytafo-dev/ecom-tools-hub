@@ -161,12 +161,51 @@ function calculateReorder(dailySales, leadTimeDays, currentStock, safetyDays, or
   };
 }
 
+/* ---- 5. Target margin price (basic) ----
+   price = (cost + shipping) / (1 - fee% - ad% - target margin%) */
+function calculateTargetPrice(productCost, shipping, feePercent, adPercent, targetMarginPercent) {
+  productCost = num("Product cost", productCost, { min: 0 });
+  shipping = num("Shipping", shipping, { min: 0 });
+  feePercent = num("Marketplace fee %", feePercent, { min: 0, max: 100 });
+  adPercent = num("Ad spend %", adPercent, { min: 0, max: 100 });
+  targetMarginPercent = num("Target margin %", targetMarginPercent, { min: 0, max: 100 });
+  var keep = 1 - (feePercent + adPercent + targetMarginPercent) / 100;
+  if (keep <= 0) {
+    throw new Error("Fee % + ad % + target margin % must be under 100%.");
+  }
+  var price = (productCost + shipping) / keep;
+  return {
+    required_price: round2(price),
+    profit_at_price: round2(price * targetMarginPercent / 100),
+    margin_percent: round2(targetMarginPercent)
+  };
+}
+
+/* ---- 6. Discount impact (basic) ---- */
+function calculateDiscount(price, discountPercent, unitCost, feePercent) {
+  price = num("Current price", price, { exclusiveMin: 0 });
+  discountPercent = num("Discount %", discountPercent, { min: 0, max: 100 });
+  unitCost = num("Unit cost", unitCost, { min: 0 });
+  feePercent = num("Marketplace fee %", feePercent, { min: 0, max: 100 });
+  var discounted = price * (1 - discountPercent / 100);
+  var profitBefore = price * (1 - feePercent / 100) - unitCost;
+  var profitAfter = discounted * (1 - feePercent / 100) - unitCost;
+  var extraUnitsPercent = profitAfter > 0 && profitBefore > 0
+    ? (profitBefore / profitAfter - 1) * 100 : null;
+  return {
+    discounted_price: round2(discounted),
+    profit_before: round2(profitBefore),
+    profit_after: round2(profitAfter),
+    extra_units_percent: extraUnitsPercent === null ? null : round2(extraUnitsPercent)
+  };
+}
+
 /* ---- Browser UI (skipped when run under Node for testing) ---- */
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return "$" + n.toFixed(2); };
   var pct = function (n) { return n.toFixed(2) + "%"; };
-  var lastResults = { profit: "", ppc: "", title: "", inventory: "" };
+  var lastResults = { profit: "", ppc: "", title: "", inventory: "", pricing: "", discount: "" };
 
   function readNumber(id) {
     var raw = $(id).value.trim();
@@ -284,6 +323,49 @@ if (typeof document !== "undefined") {
     }
   }
 
+  function updatePricing() {
+    var err = $("m-error");
+    try {
+      var r = calculateTargetPrice(
+        readNumber("m-cost"), readNumber("m-shipping"), readNumber("m-fee"),
+        readNumber("m-ads"), readNumber("m-target"));
+      err.textContent = "";
+      $("m-r-price").textContent = money(r.required_price);
+      $("m-r-profit").textContent = money(r.profit_at_price);
+      $("m-r-margin").textContent = pct(r.margin_percent);
+      $("m-verdict").textContent = "Price at " + money(r.required_price) +
+        " or above to hold a " + pct(r.margin_percent) + " margin at these costs.";
+      lastResults.pricing =
+        "Target Margin Price Calculator\nRequired price: " + money(r.required_price) +
+        "\nProfit at that price: " + money(r.profit_at_price) +
+        "\nMargin: " + pct(r.margin_percent);
+    } catch (e) { err.textContent = e.message; }
+  }
+
+  function updateDiscount() {
+    var err = $("d-error");
+    try {
+      var r = calculateDiscount(
+        readNumber("d-price"), readNumber("d-discount"),
+        readNumber("d-cost"), readNumber("d-fee"));
+      err.textContent = "";
+      $("d-r-price").textContent = money(r.discounted_price);
+      $("d-r-before").textContent = money(r.profit_before);
+      $("d-r-after").textContent = money(r.profit_after);
+      $("d-r-units").textContent = r.extra_units_percent === null
+        ? "not possible" : "+" + pct(r.extra_units_percent);
+      $("d-verdict").textContent = r.profit_after <= 0
+        ? "At this discount you lose money on every unit — volume cannot fix that."
+        : "You must sell " + pct(r.extra_units_percent) +
+          " more units during the sale just to make the same profit.";
+      lastResults.discount =
+        "Discount Impact Calculator\nDiscounted price: " + money(r.discounted_price) +
+        "\nProfit before: " + money(r.profit_before) +
+        "\nProfit after: " + money(r.profit_after) +
+        "\nExtra units needed: " + (r.extra_units_percent === null ? "not possible" : "+" + pct(r.extra_units_percent));
+    } catch (e) { err.textContent = e.message; }
+  }
+
   function copyText(text, btn) {
     function done() {
       var old = btn.textContent;
@@ -315,6 +397,12 @@ if (typeof document !== "undefined") {
   });
   ["i-daily", "i-lead", "i-stock", "i-safety", "i-cycle"].forEach(function (id) {
     $(id).addEventListener("input", updateInventory);
+  });
+  ["m-cost", "m-shipping", "m-fee", "m-ads", "m-target"].forEach(function (id) {
+    $(id).addEventListener("input", updatePricing);
+  });
+  ["d-price", "d-discount", "d-cost", "d-fee"].forEach(function (id) {
+    $(id).addEventListener("input", updateDiscount);
   });
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -353,8 +441,10 @@ if (typeof document !== "undefined") {
   updatePPC();
   updateTitle();
   updateInventory();
+  updatePricing();
+  updateDiscount();
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { calculateProfit: calculateProfit, calculatePPC: calculatePPC, checkTitle: checkTitle, calculateReorder: calculateReorder };
+  module.exports = { calculateProfit: calculateProfit, calculatePPC: calculatePPC, checkTitle: checkTitle, calculateReorder: calculateReorder, calculateTargetPrice: calculateTargetPrice, calculateDiscount: calculateDiscount };
 }

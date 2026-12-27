@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ecom Tools Hub — Free Marketplace Seller Calculators | Ecom by Tafo</title>
-<meta name="description" content="Free browser tools for Amazon, Walmart, eBay, Shopify and TikTok Shop sellers: profit calculator, PPC metrics calculator, listing title checker and inventory reorder calculator. No install, no sign-up.">
+<meta name="description" content="Six free browser tools for Amazon, Walmart, eBay, Shopify and TikTok Shop sellers: profit, PPC metrics, listing title, inventory reorder, target-margin pricing and discount impact. No install, no sign-up.">
 <meta name="theme-color" content="#131921">
 <meta name="author" content="Tafazul Khan — Ecom by Tafo">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ecom Tools Hub">
 <meta property="og:title" content="Ecom Tools Hub — Free Marketplace Seller Calculators">
-<meta property="og:description" content="Profit, PPC metrics, listing title and inventory reorder calculators for marketplace sellers. Free, no sign-up, works in your browser.">
+<meta property="og:description" content="Six free calculators for marketplace sellers — profit, PPC, title, inventory, pricing and discounts — plus the checks most sellers miss. No sign-up.">
 <meta property="og:url" content="https://ecombytafo-dev.github.io/ecom-tools-hub/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Ecom Tools Hub — Free Marketplace Seller Calculators">
 <meta name="twitter:description" content="Profit, PPC, listing title and inventory tools for Amazon, Walmart, eBay, Shopify and TikTok Shop sellers. Free in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131921'/%3E%3Cpath d='M32 8 L38 26 L56 32 L38 38 L32 56 L26 38 L8 32 L26 26 Z' fill='%23ffc220'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#deals">Skip to tools</a>
@@ -40,7 +40,7 @@
   <form class="search" id="tool-search-form" role="search">
     <label class="visually-hidden" for="tool-search">Search seller tools</label>
     <span class="search-cat" aria-hidden="true">All Tools</span>
-    <input type="search" id="tool-search" placeholder="Search profit, PPC, listing, inventory tools…" autocomplete="off">
+    <input type="search" id="tool-search" placeholder="Search profit, PPC, pricing, discount tools…" autocomplete="off">
     <button type="submit" class="search-btn" aria-label="Search tools">&#128269;</button>
   </form>
 
@@ -60,6 +60,9 @@
   <a href="#ppc">PPC</a>
   <a href="#title">Listing</a>
   <a href="#inventory">Inventory</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#discount">Discounts</a>
+  <a href="#services">Services</a>
   <a href="#deals">All Tools</a>
   <a href="https://github.com/ecombytafo-dev">GitHub Projects</a>
   <span class="subnav-deal">Today's deal: every tool $0.00</span>
@@ -72,7 +75,7 @@
     <div class="hero-inner">
       <p class="hero-kicker">ECOM BY TAFO &middot; SELLER TOOLS HUB</p>
       <h1>Seller tools that pay for themselves</h1>
-      <p class="hero-sub">Check profit before you launch, read your PPC numbers in seconds, polish your listing title, and never stock out again — right in your browser.</p>
+      <p class="hero-sub">Six free calculators to check profit, PPC, pricing, discounts, listing titles and stock — the first 30% of the picture, right in your browser.</p>
       <div class="hero-badges">
         <span class="badge badge-yellow">&#10022; Free forever</span>
         <span class="badge badge-white">No sign-up</span>
@@ -88,7 +91,7 @@
   <!-- ===== Product-style tool listing cards ===== -->
   <section class="deals wrap" id="deals">
     <h2 class="section-title">Today's free tools <span class="section-note">— pick one, it opens below</span></h2>
-    <p class="no-results" id="no-results" hidden>No tool matches your search. Try “profit”, “ppc”, “title” or “inventory”.</p>
+    <p class="no-results" id="no-results" hidden>No tool matches your search. Try “profit”, “ppc”, “pricing”, “discount” or “inventory”.</p>
     <div class="listing-grid">
 
       <article class="listing-card tool-card" data-search="profit margin roi break-even acos price cost fee launch">
@@ -151,6 +154,36 @@
         <a class="btn btn-yellow" href="#inventory">Add to toolbox</a>
       </article>
 
+      <article class="listing-card tool-card" data-search="pricing target margin price calculator required selling price">
+        <span class="deal-badge">FREE</span>
+        <div class="listing-art art-pricing" aria-hidden="true">&#127991;</div>
+        <h3><a href="#pricing">Target Margin Price Calculator — Price for the Margin You Want</a></h3>
+        <ul class="benefits">
+          <li>Works backwards from your target margin</li>
+          <li>Fees and ad % already included</li>
+        </ul>
+        <p class="price"><span class="price-now"><sup>$</sup>0<sup>.00</sup></span>
+          <span class="price-was">List: <s>$11.99</s></span></p>
+        <p class="delivery">Instant delivery &middot; no install</p>
+        <a class="btn btn-orange" href="#pricing">Use this tool</a>
+        <a class="btn btn-yellow" href="#pricing">Add to toolbox</a>
+      </article>
+
+      <article class="listing-card tool-card" data-search="discount impact sale coupon price cut profit units needed">
+        <span class="deal-badge">FREE</span>
+        <div class="listing-art art-discount" aria-hidden="true">%</div>
+        <h3><a href="#discount">Discount Impact Calculator — What a Sale Really Costs You</a></h3>
+        <ul class="benefits">
+          <li>Profit before vs after the discount</li>
+          <li>Extra units needed to break even</li>
+        </ul>
+        <p class="price"><span class="price-now"><sup>$</sup>0<sup>.00</sup></span>
+          <span class="price-was">List: <s>$11.99</s></span></p>
+        <p class="delivery">Instant delivery &middot; no install</p>
+        <a class="btn btn-orange" href="#discount">Use this tool</a>
+        <a class="btn btn-yellow" href="#discount">Add to toolbox</a>
+      </article>
+
     </div>
   </section>
 
@@ -195,6 +228,12 @@
         <button type="button" class="btn btn-yellow copy-btn" data-copy="profit">Copy results</button>
       </div>
     </div>
+    <div class="missing-panel">
+      <h3><span class="lock" aria-hidden="true">&#128274;</span> What this number doesn&rsquo;t tell you</h3>
+      <ul><li>What is your real returns rate doing to this margin?</li><li>Are storage and aged-inventory fees quietly eating the rest?</li><li>What happens when a coupon stacks on top of your ads?</li></ul>
+      <p class="missing-note">This tool shows the first 30%. The other 70% is where profit is usually won or lost.</p>
+      <a class="btn btn-orange missing-cta" href="https://www.linkedin.com/in/tafazul">Get the full picture — message me on LinkedIn</a>
+    </div>
   </section>
 
   <!-- 2. PPC metrics -->
@@ -234,6 +273,12 @@
         <button type="button" class="btn btn-yellow copy-btn" data-copy="ppc">Copy results</button>
       </div>
     </div>
+    <div class="missing-panel">
+      <h3><span class="lock" aria-hidden="true">&#128274;</span> What this number doesn&rsquo;t tell you</h3>
+      <ul><li>Which search terms are spending without ever converting?</li><li>Are placement multipliers pushing bids where they shouldn&rsquo;t go?</li><li>What does dayparting reveal about when your buyers actually convert?</li></ul>
+      <p class="missing-note">This tool shows the first 30%. The other 70% is where profit is usually won or lost.</p>
+      <a class="btn btn-orange missing-cta" href="https://www.linkedin.com/in/tafazul">Get the full picture — message me on LinkedIn</a>
+    </div>
   </section>
 
   <!-- 3. Title checker -->
@@ -266,6 +311,12 @@
         <p class="verdict" id="t-verdict"></p>
         <button type="button" class="btn btn-yellow copy-btn" data-copy="title">Copy results</button>
       </div>
+    </div>
+    <div class="missing-panel">
+      <h3><span class="lock" aria-hidden="true">&#128274;</span> What this number doesn&rsquo;t tell you</h3>
+      <ul><li>Are your backend search terms carrying the keywords your title can&rsquo;t?</li><li>Does your A+ content answer the objection that stops the click?</li><li>Which competitor title is out-ranking yours — and why?</li></ul>
+      <p class="missing-note">This tool shows the first 30%. The other 70% is where profit is usually won or lost.</p>
+      <a class="btn btn-orange missing-cta" href="https://www.linkedin.com/in/tafazul">Get the full picture — message me on LinkedIn</a>
     </div>
   </section>
 
@@ -305,9 +356,178 @@
         <button type="button" class="btn btn-yellow copy-btn" data-copy="inventory">Copy results</button>
       </div>
     </div>
+    <div class="missing-panel">
+      <h3><span class="lock" aria-hidden="true">&#128274;</span> What this number doesn&rsquo;t tell you</h3>
+      <ul><li>How does seasonality bend this reorder point in peak months?</li><li>What if your supplier slips by two weeks — where does cover break?</li><li>Which slow SKUs are tying up cash you need for winners?</li></ul>
+      <p class="missing-note">This tool shows the first 30%. The other 70% is where profit is usually won or lost.</p>
+      <a class="btn btn-orange missing-cta" href="https://www.linkedin.com/in/tafazul">Get the full picture — message me on LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- 5. Target margin price calculator -->
+  <section class="card tool-section" id="pricing" data-search="pricing target margin price calculator required selling price">
+    <span class="deal-badge">FREE</span>
+    <h2>5. Target Margin Price Calculator</h2>
+    <p class="card-intro">Pick the margin you want first, then work backwards: this gives the selling price that covers product cost, shipping, marketplace fee and ads — and still leaves your target margin.</p>
+    <div class="grid">
+      <div class="inputs">
+        <label>Product cost per unit ($)<input type="number" id="m-cost" value="9.50" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Shipping / fulfilment per unit ($)<input type="number" id="m-shipping" value="3.20" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Marketplace fee (%)<input type="number" id="m-fee" value="15" min="0" max="100" step="0.1" inputmode="decimal"></label>
+        <label>Ad spend (% of price)<input type="number" id="m-ads" value="10" min="0" max="100" step="0.1" inputmode="decimal"></label>
+        <label>Target margin (%)<input type="number" id="m-target" value="30" min="0" max="100" step="0.1" inputmode="decimal"></label>
+        <p class="error" id="m-error" role="alert"></p>
+      </div>
+      <div class="results buybox" aria-live="polite">
+        <p class="buybox-price"><span class="buybox-label">Required selling price</span>
+          <span class="buybox-amount" id="m-r-price">$28.22</span></p>
+        <dl>
+          <div><dt>Profit at that price</dt><dd id="m-r-profit">$8.47</dd></div>
+          <div class="highlight"><dt>Margin achieved</dt><dd id="m-r-margin">30.00%</dd></div>
+        </dl>
+        <p class="verdict" id="m-verdict"></p>
+        <button type="button" class="btn btn-yellow copy-btn" data-copy="pricing">Copy results</button>
+      </div>
+    </div>
+    <div class="missing-panel">
+      <h3><span class="lock" aria-hidden="true">&#128274;</span> What this number doesn&rsquo;t tell you</h3>
+      <ul><li>Will competitors reprice under you the week you launch?</li><li>At what price does conversion drop faster than margin grows?</li><li>Is this price point leaving room for a coupon later?</li></ul>
+      <p class="missing-note">This tool shows the first 30%. The other 70% is where profit is usually won or lost.</p>
+      <a class="btn btn-orange missing-cta" href="https://www.linkedin.com/in/tafazul">Get the full picture — message me on LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- 6. Discount impact calculator -->
+  <section class="card tool-section" id="discount" data-search="discount impact sale coupon price cut profit units needed">
+    <span class="deal-badge">FREE</span>
+    <h2>6. Discount Impact Calculator</h2>
+    <p class="card-intro">Before you run a sale, see what it does to profit per unit — and how many extra units you must sell just to make the same money as before.</p>
+    <div class="grid">
+      <div class="inputs">
+        <label>Current price ($)<input type="number" id="d-price" value="29.99" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Discount (%)<input type="number" id="d-discount" value="20" min="0" max="100" step="0.1" inputmode="decimal"></label>
+        <label>Product + shipping cost per unit ($)<input type="number" id="d-cost" value="12.70" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Marketplace fee (%)<input type="number" id="d-fee" value="15" min="0" max="100" step="0.1" inputmode="decimal"></label>
+        <p class="error" id="d-error" role="alert"></p>
+      </div>
+      <div class="results buybox" aria-live="polite">
+        <p class="buybox-price"><span class="buybox-label">Discounted price</span>
+          <span class="buybox-amount" id="d-r-price">$23.99</span></p>
+        <dl>
+          <div><dt>Profit before discount</dt><dd id="d-r-before">$12.79</dd></div>
+          <div><dt>Profit after discount</dt><dd id="d-r-after">$7.69</dd></div>
+          <div class="highlight"><dt>Extra units needed to match profit</dt><dd id="d-r-units">+66.27%</dd></div>
+        </dl>
+        <p class="verdict" id="d-verdict"></p>
+        <button type="button" class="btn btn-yellow copy-btn" data-copy="discount">Copy results</button>
+      </div>
+    </div>
+    <div class="missing-panel">
+      <h3><span class="lock" aria-hidden="true">&#128274;</span> What this number doesn&rsquo;t tell you</h3>
+      <ul><li>Will the discount lift organic rank enough to pay for itself?</li><li>Are you training buyers to wait for the next sale?</li><li>What does the halo effect do to your other products?</li></ul>
+      <p class="missing-note">This tool shows the first 30%. The other 70% is where profit is usually won or lost.</p>
+      <a class="btn btn-orange missing-cta" href="https://www.linkedin.com/in/tafazul">Get the full picture — message me on LinkedIn</a>
+    </div>
   </section>
 
   </div>
+
+
+  <!-- ===== Services (30/70: diagnosis shown, solution is the hire) ===== -->
+  <section class="wrap info-section" id="services">
+    <div class="info-panel">
+      <h2 class="section-title plain">Work with me <span class="section-note">— Tafazul Khan, Founder of Ecom by Tafo · 6 years in e-commerce</span></h2>
+      <p class="card-intro">The tools above give you the first 30%: the numbers and the diagnosis. Fixing what they reveal is the other 70% — that&rsquo;s what sellers hire me for.</p>
+      <div class="service-grid">
+      <article class="service-card">
+        <h3>Walmart Seller Approval &amp; Setup</h3><p class="service-problem">Application stuck, rejected, or scared to apply? This is my specialty.</p>
+        <p class="service-first">What I check first:</p>
+        <ul class="benefits"><li>The document mismatches that trigger most rejections</li><li>The category and tax details I verify before submitting</li></ul>
+        <a class="btn btn-orange" href="https://www.linkedin.com/in/tafazul">Message me</a>
+      </article>
+      <article class="service-card">
+        <h3>Amazon PPC Management</h3><p class="service-problem">ACOS climbing while sales stand still?</p>
+        <p class="service-first">What I check first:</p>
+        <ul class="benefits"><li>Where search-term waste usually hides first</li><li>The break-even line your campaigns must respect</li></ul>
+        <a class="btn btn-orange" href="https://www.linkedin.com/in/tafazul">Message me</a>
+      </article>
+      <article class="service-card">
+        <h3>TikTok Shop Growth</h3><p class="service-problem">Products listed but the shop isn&rsquo;t moving?</p>
+        <p class="service-first">What I check first:</p>
+        <ul class="benefits"><li>The listing and affiliate signals I check first</li><li>Why views don&rsquo;t always become orders</li></ul>
+        <a class="btn btn-orange" href="https://www.linkedin.com/in/tafazul">Message me</a>
+      </article>
+      <article class="service-card">
+        <h3>Listing Optimisation</h3><p class="service-problem">Traffic arrives, buyers leave?</p>
+        <p class="service-first">What I check first:</p>
+        <ul class="benefits"><li>The title and image gaps that kill conversion</li><li>The backend fields most sellers leave empty</li></ul>
+        <a class="btn btn-orange" href="https://www.linkedin.com/in/tafazul">Message me</a>
+      </article>
+      <article class="service-card">
+        <h3>Google &amp; Meta Ads</h3><p class="service-problem">Spending on clicks that never buy?</p>
+        <p class="service-first">What I check first:</p>
+        <ul class="benefits"><li>The landing-page leak I look for first</li><li>Whether your tracking is even telling the truth</li></ul>
+        <a class="btn btn-orange" href="https://www.linkedin.com/in/tafazul">Message me</a>
+      </article>
+      <article class="service-card">
+        <h3>Marketplace Operations / VA</h3><p class="service-problem">Drowning in daily store tasks?</p>
+        <p class="service-first">What I check first:</p>
+        <ul class="benefits"><li>The weekly checks that prevent account trouble</li><li>What to systematise before you scale</li></ul>
+        <a class="btn btn-orange" href="https://www.linkedin.com/in/tafazul">Message me</a>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Free mini-checklist ===== -->
+  <section class="wrap info-section" id="checklist">
+    <div class="info-panel checklist-panel">
+      <h2 class="section-title plain">Free mini-checklist: 5 checks before you launch</h2>
+      <ol class="checklist">
+        <li><strong>Profit check</strong> — margin still positive after fees and ads? (Tool 1 above)</li>
+        <li><strong>Price check</strong> — priced for your target margin, not copied from a competitor? (Tool 5)</li>
+        <li><strong>Title check</strong> — main keywords in, no stuffing, within the limit? (Tool 3)</li>
+        <li><strong>Stock check</strong> — reorder point set before the first sale, not after? (Tool 4)</li>
+        <li><strong>Ads check</strong> — break-even ACOS known before the first campaign? (Tools 1–2)</li>
+      </ol>
+      <p class="missing-note">That&rsquo;s the free 30%. <strong>The full launch audit covers 40+ points</strong> — the ones that decide whether a launch profits or bleeds.</p>
+      <a class="btn btn-orange missing-cta" href="https://www.linkedin.com/in/tafazul">Ask me about the full launch audit</a>
+    </div>
+  </section>
+
+  <!-- ===== FAQ (partial answers by design) ===== -->
+  <section class="wrap info-section" id="faq">
+    <div class="info-panel">
+      <h2 class="section-title plain">Seller questions I hear every week</h2>
+      <details class="faq-item"><summary>My Walmart seller application is stuck / rejected. Now what?</summary>
+        <p>First step: don&rsquo;t re-apply blindly — repeated rejections can make approval harder. Most stuck cases trace back to a small set of document and business-detail mismatches. Which one is yours decides the fix, and that diagnosis is exactly what I do. <a href="https://www.linkedin.com/in/tafazul">Message me your situation</a> and I&rsquo;ll tell you where it stands.</p></details>
+      <details class="faq-item"><summary>My ACOS is high. Should I just lower bids?</summary>
+        <p>Lowering bids treats the symptom. First compare ACOS with your break-even ACOS (Tool 1) — then the real question is <em>where</em> the waste sits: search terms, placements, or the listing itself. Each has a different fix. <a href="https://www.linkedin.com/in/tafazul">Send me your numbers</a> and I&rsquo;ll point at the leak.</p></details>
+      <details class="faq-item"><summary>I keep stocking out. How much safety stock is enough?</summary>
+        <p>Tool 4 gives your baseline reorder point. But seasonality, supplier reliability and cash flow bend that number a lot — the &ldquo;enough&rdquo; for your store depends on all three. <a href="https://www.linkedin.com/in/tafazul">Message me</a> and we&rsquo;ll set a buffer that fits your lead times.</p></details>
+      <details class="faq-item"><summary>My listing gets views but doesn&rsquo;t convert. Why?</summary>
+        <p>Start with the title check (Tool 3), then look honestly at images, price position and reviews. Conversion problems are rarely one thing — they&rsquo;re a stack, and the order you fix them in matters. <a href="https://www.linkedin.com/in/tafazul">Share your listing</a> and I&rsquo;ll tell you what I&rsquo;d fix first.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== About + final CTA ===== -->
+  <section class="wrap info-section" id="about">
+    <div class="about-strip">
+      <div class="about-avatar" aria-hidden="true">TK</div>
+      <div class="about-text">
+        <h2>Tafazul Khan — Founder, Ecom by Tafo</h2>
+        <p>Marketplace specialist with 6 years in e-commerce, helping sellers on Walmart, Amazon, eBay, Shopify and TikTok Shop — from seller approval and setup to PPC and daily operations. These free tools are the same first checks I run for clients.</p>
+      </div>
+    </div>
+    <div class="final-cta">
+      <h2>Your numbers are only the first 30%.<br>Let&rsquo;s fix the other 70%.</h2>
+      <p>Message me with your store, your stuck approval, or your worst-performing campaign — I&rsquo;ll reply with where I&rsquo;d start.</p>
+      <div class="cta-row">
+        <a class="btn btn-orange cta-btn" href="https://www.linkedin.com/in/tafazul">Message me on LinkedIn</a>
+        <a class="btn btn-yellow cta-btn" href="https://x.com/EcomByTafo">Follow on X</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ===== Footer ===== -->
@@ -320,6 +540,9 @@
       <a href="#ppc">PPC Metrics Calculator</a>
       <a href="#title">Listing Title Checker</a>
       <a href="#inventory">Inventory Reorder Calculator</a>
+      <a href="#pricing">Target Margin Price Calculator</a>
+      <a href="#discount">Discount Impact Calculator</a>
+      <a href="#services">Work With Me</a>
     </div>
     <div class="footer-col">
       <h3>Projects on GitHub</h3>
@@ -350,10 +573,10 @@
   <a href="#top"><span class="bn-icon" aria-hidden="true">&#8962;</span><span>Home</span></a>
   <a href="#profit"><span class="bn-icon" aria-hidden="true">$</span><span>Profit</span></a>
   <a href="#ppc"><span class="bn-icon" aria-hidden="true">&#8599;</span><span>PPC</span></a>
-  <a href="#inventory"><span class="bn-icon" aria-hidden="true">&#128230;</span><span>Inventory</span></a>
+  <a href="#services"><span class="bn-icon" aria-hidden="true">&#128188;</span><span>Services</span></a>
   <a href="https://github.com/ecombytafo-dev"><span class="bn-icon" aria-hidden="true">&#9733;</span><span>GitHub</span></a>
 </nav>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
