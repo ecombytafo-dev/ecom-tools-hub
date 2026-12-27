@@ -448,3 +448,177 @@ if (typeof document !== "undefined") {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { calculateProfit: calculateProfit, calculatePPC: calculatePPC, checkTitle: checkTitle, calculateReorder: calculateReorder, calculateTargetPrice: calculateTargetPrice, calculateDiscount: calculateDiscount };
 }
+
+/* ===== Analytics + subscribe (v6) =====
+   OWNER SETUP — the only two things to activate:
+   1) GoatCounter: sign up free at goatcounter.com with site code "ecombytafo"
+      (or change the code in index.html). Events below then appear in its dashboard.
+   2) Subscribe endpoint: paste your free Formspree (formspree.io) or Buttondown
+      form endpoint between the quotes below. While empty, subscribing opens a
+      pre-filled email to ecombytafo@gmail.com instead (still functional). */
+var SUBSCRIBE_ENDPOINT = "";
+
+function trackEvent(name) {
+  try {
+    if (typeof window !== "undefined" && window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: "event/" + name, title: name, event: true });
+    }
+  } catch (e) { /* analytics must never break the tools */ }
+}
+
+function attribution() {
+  var data = { referrer: "", utm_source: "", utm_medium: "", utm_campaign: "" };
+  try {
+    var params = new URLSearchParams(window.location.search);
+    data.referrer = document.referrer || "";
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+      data[k] = params.get(k) || "";
+    });
+    var saved = sessionStorage.getItem("eth-attribution");
+    if (saved) { return JSON.parse(saved); }
+    sessionStorage.setItem("eth-attribution", JSON.stringify(data));
+  } catch (e) { /* private mode etc. */ }
+  return data;
+}
+
+function initGrowth() {
+  var attr = attribution();
+  var lastTool = "unknown";
+  var engagedAt = null;
+  var popupTimer = null;
+
+  document.querySelectorAll("[data-track]").forEach(function (el) {
+    el.addEventListener("click", function () { trackEvent(el.getAttribute("data-track")); });
+  });
+
+  var shareCopy = document.getElementById("share-copy");
+  if (shareCopy) {
+    shareCopy.addEventListener("click", function () {
+      var url = "https://ecombytafo-dev.github.io/ecom-tools-hub/?utm_source=copy&utm_medium=share&utm_campaign=share";
+      function done() { shareCopy.textContent = "Link copied!"; setTimeout(function () { shareCopy.textContent = "Copy link"; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, done); } else { done(); }
+    });
+  }
+
+  /* --- subscribe popup state --- */
+  var modal = document.getElementById("subscribe-modal");
+  var closeBtn = document.getElementById("subscribe-close");
+  var lastFocus = null;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function popupAllowed() {
+    if (lsGet("eth-subscribed")) { return false; }
+    var dismissed = parseInt(lsGet("eth-sub-dismissed") || "0", 10);
+    return !dismissed || (Date.now() - dismissed) > 7 * 24 * 60 * 60 * 1000;
+  }
+  function openPopup(source) {
+    if (!modal || !modal.hidden || !popupAllowed()) { return; }
+    lastTool = source || lastTool;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    trackEvent("subscribe-open-" + lastTool);
+    var input = document.getElementById("sub-email-popup");
+    if (input) { setTimeout(function () { input.focus(); }, 60); }
+  }
+  function closePopup(markDismissed) {
+    if (!modal || modal.hidden) { return; }
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (markDismissed) { lsSet("eth-sub-dismissed", String(Date.now())); trackEvent("subscribe-dismiss"); }
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+  if (closeBtn) { closeBtn.addEventListener("click", function () { closePopup(true); }); }
+  if (modal) {
+    modal.addEventListener("click", function (e) { if (e.target === modal) { closePopup(true); } });
+    document.addEventListener("keydown", function (e) {
+      if (modal.hidden) { return; }
+      if (e.key === "Escape") { closePopup(true); }
+      if (e.key === "Tab") {
+        var focusables = modal.querySelectorAll("button, input, a[href]");
+        var list = Array.prototype.filter.call(focusables, function (el) { return el.offsetParent !== null; });
+        if (!list.length) { return; }
+        var first = list[0], last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* triggers: first copy-results, or 60s after first tool input change */
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var tool = btn.getAttribute("data-copy") || "tool";
+      trackEvent("copy-results-" + tool);
+      setTimeout(function () { openPopup(tool); }, 900);
+    });
+  });
+  document.querySelectorAll(".tool-section input, .tool-section textarea").forEach(function (input) {
+    input.addEventListener("input", function () {
+      var section = input.closest(".tool-section");
+      if (section) { lastTool = section.id || lastTool; }
+      if (!engagedAt) {
+        engagedAt = Date.now();
+        popupTimer = setTimeout(function () { openPopup(lastTool); }, 60000);
+      }
+    });
+  });
+
+  /* --- subscribe submit (popup + inline share this logic) --- */
+  document.querySelectorAll("[data-subscribe-form]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var emailInput = form.querySelector("input[type=email]");
+      var honeypot = form.querySelector(".hp-field");
+      var msg = form.querySelector(".subscribe-msg");
+      var email = (emailInput.value || "").trim();
+      if (honeypot && honeypot.value) { return; } /* bot */
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        msg.textContent = "Please enter a valid email address.";
+        emailInput.focus();
+        return;
+      }
+      var payload = {
+        email: email,
+        source: form.getAttribute("data-source") || "site",
+        tool: lastTool,
+        referrer: attr.referrer,
+        utm_source: attr.utm_source,
+        utm_medium: attr.utm_medium,
+        utm_campaign: attr.utm_campaign
+      };
+      function success(text) {
+        lsSet("eth-subscribed", "1");
+        trackEvent("subscribe-submit-" + payload.source);
+        msg.textContent = text;
+        form.querySelectorAll("input, button").forEach(function (el) { el.disabled = true; });
+        if (form.getAttribute("data-source") === "popup") {
+          setTimeout(function () { closePopup(false); }, 2200);
+        }
+      }
+      if (SUBSCRIBE_ENDPOINT) {
+        msg.textContent = "Subscribing…";
+        fetch(SUBSCRIBE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          if (res.ok) { success("You're in! New tools will land in your inbox."); }
+          else { msg.textContent = "Something went wrong — please try again."; }
+        }).catch(function () { msg.textContent = "Network error — please try again."; });
+      } else {
+        var subject = encodeURIComponent("Subscribe me to new free seller tools");
+        var body = encodeURIComponent("Hi Tafazul,\n\nPlease subscribe this email for new free seller tools: " + email +
+          "\n(Source: " + payload.source + ", tool: " + payload.tool + ")");
+        window.location.href = "mailto:ecombytafo@gmail.com?subject=" + subject + "&body=" + body;
+        success("Almost done — just press send in your email app and you're subscribed.");
+      }
+    });
+  });
+}
+
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGrowth);
+  } else { initGrowth(); }
+}

@@ -59,3 +59,11 @@ If these tools saved you time or money, a ⭐ on this repo helps other sellers f
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Analytics, subscribers & SEO — owner setup (one-time, free)
+
+The site is wired and ready; these free accounts switch it on:
+
+1. **Visitor tracker (GoatCounter)** — sign up free at https://www.goatcounter.com and create the site code **`ecombytafo`**. That's it: page views, referrers (where visitors came from), countries, and click events (tool cards, copy-results, LinkedIn/service CTAs, subscribe opens/submits, shares) appear in the GoatCounter dashboard. To use a different code, change it in the one `data-goatcounter` line in `index.html`.
+2. **Email subscribers (Formspree or Buttondown)** — create a free form at https://formspree.io (or a free newsletter at https://buttondown.com), copy its endpoint URL, and paste it into `SUBSCRIBE_ENDPOINT` at the top of the analytics section in `app.js`. Until then, the subscribe popup/strip opens a pre-filled email to ecombytafo@gmail.com, so sign-ups still reach the owner. Each submission includes the visitor's email, which tool they used, referrer and UTM tags.
+3. **Google Search Console (SEO)** — add the property `https://ecombytafo-dev.github.io/ecom-tools-hub/` at https://search.google.com/search-console, choose the **HTML file** verification method, upload the verification file Google gives you into this repo, then submit `sitemap.xml` under Sitemaps. The page already carries keyword title/description, canonical, Open Graph/Twitter cards, JSON-LD (WebSite, tool list, FAQ), `robots.txt` and `sitemap.xml` — Google can index it without ads; ranking then grows with shares and backlinks (LinkedIn/X/WhatsApp share buttons are built in, tagged `utm_campaign=share`).

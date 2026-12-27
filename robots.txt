@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ecombytafo-dev.github.io/ecom-tools-hub/sitemap.xml
