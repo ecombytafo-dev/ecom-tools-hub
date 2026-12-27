@@ -322,6 +322,33 @@ if (typeof document !== "undefined") {
     });
   });
 
+  /* Header search: filters listing cards + calculator sections as you type;
+     submitting jumps to the first matching tool. */
+  var searchInput = $("tool-search");
+  var searchForm = $("tool-search-form");
+  var noResults = $("no-results");
+  function filterTools() {
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    document.querySelectorAll("[data-search]").forEach(function (el) {
+      var match = !q || el.getAttribute("data-search").indexOf(q) !== -1 ||
+        el.textContent.toLowerCase().indexOf(q) !== -1;
+      el.style.display = match ? "" : "none";
+      if (match && el.classList.contains("tool-section")) { visible++; }
+    });
+    if (noResults) { noResults.hidden = visible !== 0; }
+    return visible;
+  }
+  if (searchInput && searchForm) {
+    searchInput.addEventListener("input", filterTools);
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      filterTools();
+      var first = document.querySelector(".tool-section:not([style*='none'])");
+      if (first) { first.scrollIntoView({ behavior: "smooth" }); }
+    });
+  }
+
   updateProfit();
   updatePPC();
   updateTitle();

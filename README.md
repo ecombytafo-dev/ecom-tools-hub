@@ -1,6 +1,6 @@
 # Ecom Tools Hub
 
-Free, functional calculators for marketplace sellers — right in your browser. No install, no sign-up, no Python needed.
+Free, functional calculators for marketplace sellers — right in your browser. No install, no sign-up, no Python needed. The page uses a familiar marketplace-style layout (dark header with tool search, category strip, product-style tool cards and buy-box results) so sellers feel at home; search filters the tools as you type. Independent project by Ecom by Tafo — not affiliated with Amazon or Walmart.
 
 **Live demo:** https://ecombytafo-dev.github.io/ecom-tools-hub/
 

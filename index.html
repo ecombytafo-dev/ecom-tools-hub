@@ -3,29 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ecom Tools Hub — Free Marketplace Seller Calculators</title>
+<title>Ecom Tools Hub — Free Marketplace Seller Calculators | Ecom by Tafo</title>
 <meta name="description" content="Free browser tools for Amazon, Walmart, eBay, Shopify and TikTok Shop sellers: profit calculator, PPC metrics calculator, listing title checker and inventory reorder calculator. No install, no sign-up.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <p class="brand">ECOM BY TAFO</p>
-    <h1>Ecom Tools Hub</h1>
-    <p class="tagline">Free, functional calculators for marketplace sellers — check your profit, PPC performance, listing title and reorder timing in seconds. No install, no sign-up, works right in your browser.</p>
-    <nav class="tool-nav" aria-label="Tools">
-      <a href="#profit">Profit Calculator</a>
-      <a href="#ppc">PPC Metrics</a>
-      <a href="#title">Title Checker</a>
-      <a href="#inventory">Reorder Calculator</a>
-    </nav>
+
+<!-- ===== Top header bar (marketplace style) ===== -->
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="Ecom by Tafo — Tools Hub home">
+    <span class="logo-text">ecom<span class="logo-accent">by</span>tafo</span>
+    <svg class="logo-smile" viewBox="0 0 120 14" aria-hidden="true" focusable="false">
+      <path d="M4 3 Q 58 16 112 4" fill="none" stroke="#f90" stroke-width="4" stroke-linecap="round"/>
+      <path d="M104 0 L116 4 L107 11 Z" fill="#f90"/>
+    </svg>
+    <span class="logo-sub">tools hub</span>
+  </a>
+
+  <div class="deliver">
+    <span class="deliver-pin" aria-hidden="true">&#128205;</span>
+    <span class="deliver-text"><small>Free tools for</small><strong>sellers everywhere</strong></span>
   </div>
+
+  <form class="search" id="tool-search-form" role="search">
+    <label class="visually-hidden" for="tool-search">Search seller tools</label>
+    <span class="search-cat" aria-hidden="true">All Tools</span>
+    <input type="search" id="tool-search" placeholder="Search profit, PPC, listing, inventory tools…" autocomplete="off">
+    <button type="submit" class="search-btn" aria-label="Search tools">&#128269;</button>
+  </form>
+
+  <nav class="top-actions" aria-label="Account and tools">
+    <a class="top-action" href="#deals"><small>Hello, Seller</small><strong>Account &amp; Tools</strong></a>
+    <a class="top-action" href="#deals"><small>Always</small><strong>Free Tools</strong></a>
+    <a class="top-action star-link" href="https://github.com/ecombytafo-dev/ecom-tools-hub" aria-label="Star this project on GitHub">
+      <span class="star-icon" aria-hidden="true">&#9733;</span><span class="star-text"><small>GitHub</small><strong>Star</strong></span>
+    </a>
+  </nav>
 </header>
 
-<main class="wrap">
+<!-- ===== Sub navigation strip ===== -->
+<nav class="subnav" aria-label="Tool categories">
+  <a href="#deals" class="subnav-all">&#9776; All</a>
+  <a href="#profit">Profit</a>
+  <a href="#ppc">PPC</a>
+  <a href="#title">Listing</a>
+  <a href="#inventory">Inventory</a>
+  <a href="#deals">All Tools</a>
+  <a href="https://github.com/ecombytafo-dev">GitHub Projects</a>
+  <span class="subnav-deal">Today's deal: every tool $0.00</span>
+</nav>
+
+<main id="top">
+
+  <!-- ===== Hero banner ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">ECOM BY TAFO &middot; SELLER TOOLS HUB</p>
+      <h1>Seller tools that pay for themselves</h1>
+      <p class="hero-sub">Check profit before you launch, read your PPC numbers in seconds, polish your listing title, and never stock out again — right in your browser.</p>
+      <div class="hero-badges">
+        <span class="badge badge-yellow">&#10022; Free forever</span>
+        <span class="badge badge-white">No sign-up</span>
+        <span class="badge badge-orange">Works in browser</span>
+      </div>
+    </div>
+    <div class="hero-sparks" aria-hidden="true">
+      <span class="spark s1">&#10022;</span><span class="spark s2">&#10022;</span>
+      <span class="spark s3">&#10022;</span><span class="spark s4">&#10022;</span>
+    </div>
+  </section>
+
+  <!-- ===== Product-style tool listing cards ===== -->
+  <section class="deals wrap" id="deals">
+    <h2 class="section-title">Today's free tools <span class="section-note">— pick one, it opens below</span></h2>
+    <p class="no-results" id="no-results" hidden>No tool matches your search. Try “profit”, “ppc”, “title” or “inventory”.</p>
+    <div class="listing-grid">
+
+      <article class="listing-card tool-card" data-search="profit margin roi break-even acos price cost fee launch">
+        <span class="deal-badge">FREE</span>
+        <div class="listing-art art-profit" aria-hidden="true">$</div>
+        <h3><a href="#profit">Marketplace Profit Calculator — Profit, Margin, ROI &amp; Break-Even ACOS</a></h3>
+        <ul class="benefits">
+          <li>Real profit per unit after fees &amp; ads</li>
+          <li>Break-even ACOS before you launch</li>
+        </ul>
+        <p class="price"><span class="price-now"><sup>$</sup>0<sup>.00</sup></span>
+          <span class="price-was">List: <s>$19.99</s></span></p>
+        <p class="delivery">Instant delivery &middot; no install</p>
+        <a class="btn btn-orange" href="#profit">Use this tool</a>
+        <a class="btn btn-yellow" href="#profit">Add to toolbox</a>
+      </article>
+
+      <article class="listing-card tool-card" data-search="ppc metrics ctr cpc acos roas ads campaign conversion">
+        <span class="deal-badge">FREE</span>
+        <div class="listing-art art-ppc" aria-hidden="true">&#8599;</div>
+        <h3><a href="#ppc">PPC Metrics Calculator — CTR, CPC, CVR, ACOS &amp; ROAS in Seconds</a></h3>
+        <ul class="benefits">
+          <li>The five numbers advertisers check daily</li>
+          <li>From campaign totals, instantly</li>
+        </ul>
+        <p class="price"><span class="price-now"><sup>$</sup>0<sup>.00</sup></span>
+          <span class="price-was">List: <s>$14.99</s></span></p>
+        <p class="delivery">Instant delivery &middot; no install</p>
+        <a class="btn btn-orange" href="#ppc">Use this tool</a>
+        <a class="btn btn-yellow" href="#ppc">Add to toolbox</a>
+      </article>
+
+      <article class="listing-card tool-card" data-search="listing title checker keywords stuffing score optimisation">
+        <span class="deal-badge">FREE</span>
+        <div class="listing-art art-title" aria-hidden="true">Aa</div>
+        <h3><a href="#title">Listing Title Checker — Length, Missing Keywords &amp; Quality Score</a></h3>
+        <ul class="benefits">
+          <li>Whole-word keyword matching</li>
+          <li>Catches stuffing before you publish</li>
+        </ul>
+        <p class="price"><span class="price-now"><sup>$</sup>0<sup>.00</sup></span>
+          <span class="price-was">List: <s>$9.99</s></span></p>
+        <p class="delivery">Instant delivery &middot; no install</p>
+        <a class="btn btn-orange" href="#title">Use this tool</a>
+        <a class="btn btn-yellow" href="#title">Add to toolbox</a>
+      </article>
+
+      <article class="listing-card tool-card" data-search="inventory reorder stock safety lead time stockout order quantity">
+        <span class="deal-badge">FREE</span>
+        <div class="listing-art art-inventory" aria-hidden="true">&#128230;</div>
+        <h3><a href="#inventory">Inventory Reorder Calculator — Reorder Point &amp; Safety Stock</a></h3>
+        <ul class="benefits">
+          <li>Know when to reorder, and how much</li>
+          <li>Days of cover &amp; stockout warning</li>
+        </ul>
+        <p class="price"><span class="price-now"><sup>$</sup>0<sup>.00</sup></span>
+          <span class="price-was">List: <s>$12.99</s></span></p>
+        <p class="delivery">Instant delivery &middot; no install</p>
+        <a class="btn btn-orange" href="#inventory">Use this tool</a>
+        <a class="btn btn-yellow" href="#inventory">Add to toolbox</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== Calculators (product-detail style) ===== -->
+  <div class="wrap calculators">
 
   <!-- 1. Profit calculator -->
-  <section class="card" id="profit">
+  <section class="card tool-section" id="profit" data-search="profit margin roi break-even acos price cost fee launch">
+    <span class="deal-badge">FREE</span>
     <h2>1. Marketplace Profit Calculator</h2>
     <p class="card-intro">Before you launch a product, know your real profit per unit after product cost, shipping, marketplace fees and ads — plus the break-even ACOS you must stay under.</p>
     <div class="grid">
@@ -47,23 +169,25 @@
         </label>
         <p class="error" id="p-error" role="alert"></p>
       </div>
-      <div class="results" aria-live="polite">
+      <div class="results buybox" aria-live="polite">
+        <p class="buybox-price"><span class="buybox-label">Profit per unit</span>
+          <span class="buybox-amount" id="p-r-profit">$10.79</span></p>
         <dl>
-          <div><dt>Marketplace fee</dt><dd id="p-r-fee">—</dd></div>
-          <div><dt>Total cost per unit</dt><dd id="p-r-total">—</dd></div>
-          <div class="highlight"><dt>Profit per unit</dt><dd id="p-r-profit">—</dd></div>
-          <div><dt>Margin</dt><dd id="p-r-margin">—</dd></div>
-          <div><dt>ROI</dt><dd id="p-r-roi">—</dd></div>
-          <div><dt>Break-even ACOS</dt><dd id="p-r-breakeven">—</dd></div>
+          <div><dt>Marketplace fee</dt><dd id="p-r-fee">$4.50</dd></div>
+          <div><dt>Total cost per unit</dt><dd id="p-r-total">$19.20</dd></div>
+          <div><dt>Margin</dt><dd id="p-r-margin">35.98%</dd></div>
+          <div><dt>ROI</dt><dd id="p-r-roi">84.97%</dd></div>
+          <div class="highlight"><dt>Break-even ACOS</dt><dd id="p-r-breakeven">42.65%</dd></div>
         </dl>
         <p class="verdict" id="p-verdict"></p>
-        <button type="button" class="copy-btn" data-copy="profit">Copy results</button>
+        <button type="button" class="btn btn-yellow copy-btn" data-copy="profit">Copy results</button>
       </div>
     </div>
   </section>
 
   <!-- 2. PPC metrics -->
-  <section class="card" id="ppc">
+  <section class="card tool-section" id="ppc" data-search="ppc metrics ctr cpc acos roas ads campaign conversion">
+    <span class="deal-badge">FREE</span>
     <h2>2. PPC Metrics Calculator</h2>
     <p class="card-intro">The five numbers every marketplace advertiser checks daily: CTR, CPC, conversion rate, ACOS and ROAS — calculated instantly from your campaign totals.</p>
     <div class="grid">
@@ -85,22 +209,24 @@
         </label>
         <p class="error" id="a-error" role="alert"></p>
       </div>
-      <div class="results" aria-live="polite">
+      <div class="results buybox" aria-live="polite">
+        <p class="buybox-price"><span class="buybox-label">ACOS</span>
+          <span class="buybox-amount" id="a-r-acos">20.82%</span></p>
         <dl>
-          <div><dt>CTR (click-through rate)</dt><dd id="a-r-ctr">—</dd></div>
-          <div><dt>CPC (cost per click)</dt><dd id="a-r-cpc">—</dd></div>
-          <div><dt>Conversion rate</dt><dd id="a-r-cvr">—</dd></div>
-          <div class="highlight"><dt>ACOS</dt><dd id="a-r-acos">—</dd></div>
-          <div><dt>ROAS</dt><dd id="a-r-roas">—</dd></div>
+          <div><dt>CTR (click-through rate)</dt><dd id="a-r-ctr">3.20%</dd></div>
+          <div><dt>CPC (cost per click)</dt><dd id="a-r-cpc">$0.80</dd></div>
+          <div><dt>Conversion rate</dt><dd id="a-r-cvr">12.81%</dd></div>
+          <div class="highlight"><dt>ROAS</dt><dd id="a-r-roas">4.80x</dd></div>
         </dl>
         <p class="verdict" id="a-verdict"></p>
-        <button type="button" class="copy-btn" data-copy="ppc">Copy results</button>
+        <button type="button" class="btn btn-yellow copy-btn" data-copy="ppc">Copy results</button>
       </div>
     </div>
   </section>
 
   <!-- 3. Title checker -->
-  <section class="card" id="title">
+  <section class="card tool-section" id="title" data-search="listing title checker keywords stuffing score optimisation">
+    <span class="deal-badge">FREE</span>
     <h2>3. Listing Title Checker</h2>
     <p class="card-intro">Check a listing title for length, missing target keywords and keyword stuffing — with a simple 0–100 quality score. Keywords are matched as whole words, so "cat" does not count inside "Category".</p>
     <div class="grid">
@@ -116,22 +242,24 @@
         </label>
         <p class="error" id="t-error" role="alert"></p>
       </div>
-      <div class="results" aria-live="polite">
+      <div class="results buybox" aria-live="polite">
+        <p class="buybox-price"><span class="buybox-label">Quality score</span>
+          <span class="buybox-amount" id="t-r-score">100/100</span></p>
         <dl>
-          <div><dt>Length</dt><dd id="t-r-length">—</dd></div>
-          <div><dt>Word count</dt><dd id="t-r-words">—</dd></div>
-          <div><dt>Missing keywords</dt><dd id="t-r-missing">—</dd></div>
-          <div><dt>Repeated words (3+ times)</dt><dd id="t-r-repeated">—</dd></div>
-          <div class="highlight"><dt>Quality score</dt><dd id="t-r-score">—</dd></div>
+          <div><dt>Length</dt><dd id="t-r-length">73 characters (within limit)</dd></div>
+          <div><dt>Word count</dt><dd id="t-r-words">12</dd></div>
+          <div><dt>Missing keywords</dt><dd id="t-r-missing">none</dd></div>
+          <div><dt>Repeated words (3+ times)</dt><dd id="t-r-repeated">none</dd></div>
         </dl>
         <p class="verdict" id="t-verdict"></p>
-        <button type="button" class="copy-btn" data-copy="title">Copy results</button>
+        <button type="button" class="btn btn-yellow copy-btn" data-copy="title">Copy results</button>
       </div>
     </div>
   </section>
 
   <!-- 4. Inventory reorder calculator -->
-  <section class="card" id="inventory">
+  <section class="card tool-section" id="inventory" data-search="inventory reorder stock safety lead time stockout order quantity">
+    <span class="deal-badge">FREE</span>
     <h2>4. Inventory Reorder Calculator</h2>
     <p class="card-intro">Never stock out again: find your reorder point and suggested order quantity from daily sales, supplier lead time and a safety buffer. Safety stock = daily sales × safety days; reorder point = daily sales × lead time + safety stock; suggested order = daily sales × order cycle + safety stock − current stock.</p>
     <div class="grid">
@@ -153,30 +281,55 @@
         </label>
         <p class="error" id="i-error" role="alert"></p>
       </div>
-      <div class="results" aria-live="polite">
+      <div class="results buybox" aria-live="polite">
+        <p class="buybox-price"><span class="buybox-label">Reorder point</span>
+          <span class="buybox-amount" id="i-r-reorder">420 units</span></p>
         <dl>
           <div><dt>Safety stock</dt><dd id="i-r-safety">140 units</dd></div>
-          <div class="highlight"><dt>Reorder point</dt><dd id="i-r-reorder">420 units</dd></div>
           <div><dt>Days of cover left</dt><dd id="i-r-cover">25 days</dd></div>
-          <div><dt>Suggested order quantity</dt><dd id="i-r-order">240 units</dd></div>
+          <div class="highlight"><dt>Suggested order quantity</dt><dd id="i-r-order">240 units</dd></div>
         </dl>
         <p class="verdict" id="i-verdict"></p>
-        <button type="button" class="copy-btn" data-copy="inventory">Copy results</button>
+        <button type="button" class="btn btn-yellow copy-btn" data-copy="inventory">Copy results</button>
       </div>
     </div>
   </section>
 
+  </div>
 </main>
 
+<!-- ===== Footer ===== -->
 <footer>
-  <div class="wrap">
-    <p>Built by <strong>Tafazul Khan</strong> — Founder, Ecom by Tafo. Marketplace specialist for Walmart, Amazon, eBay, Shopify &amp; TikTok Shop.</p>
-    <p>
-      <a href="https://www.linkedin.com/in/tafazul">LinkedIn</a> ·
-      <a href="https://x.com/EcomByTafo">X / Twitter</a> ·
-      <a href="https://github.com/ecombytafo-dev">GitHub</a>
-    </p>
-    <p class="small">Free to use. If these tools helped you, a star on GitHub helps other sellers find them.</p>
+  <a class="back-to-top" href="#top">Back to top</a>
+  <div class="footer-cols wrap">
+    <div class="footer-col">
+      <h3>Free Tools</h3>
+      <a href="#profit">Profit Calculator</a>
+      <a href="#ppc">PPC Metrics Calculator</a>
+      <a href="#title">Listing Title Checker</a>
+      <a href="#inventory">Inventory Reorder Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h3>Projects on GitHub</h3>
+      <a href="https://github.com/ecombytafo-dev/ecom-tools-hub">Ecom Tools Hub</a>
+      <a href="https://github.com/ecombytafo-dev">All seller tools</a>
+      <a href="https://github.com/ecombytafo-dev">Star a project &#9733;</a>
+    </div>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <a href="https://www.linkedin.com/in/tafazul">LinkedIn — Tafazul Khan</a>
+      <a href="https://x.com/EcomByTafo">X / Twitter — @EcomByTafo</a>
+      <a href="https://github.com/ecombytafo-dev">GitHub — ecombytafo-dev</a>
+    </div>
+    <div class="footer-col">
+      <h3>About</h3>
+      <p>Built by <strong>Tafazul Khan</strong>, Founder of Ecom by Tafo — marketplace specialist for Walmart, Amazon, eBay, Shopify &amp; TikTok Shop.</p>
+      <p>If these tools helped you, a star on GitHub helps other sellers find them.</p>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <p>&copy; Ecom by Tafo. Free to use.</p>
+    <p class="disclaimer">Ecom Tools Hub is an independent project by Ecom by Tafo. Not affiliated with Amazon or Walmart.</p>
   </div>
 </footer>
 
