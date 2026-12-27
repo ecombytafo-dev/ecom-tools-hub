@@ -131,12 +131,42 @@ function checkTitle(title, keywords, maxLength) {
   };
 }
 
+/* ---- 4. Inventory reorder calculator ----
+   Safety stock = daily sales x safety days
+   Reorder point = daily sales x lead time + safety stock
+   Days of cover = current stock / daily sales
+   Suggested order = daily sales x order cycle + safety stock - current stock
+   (never below 0; unit quantities rounded up). */
+function calculateReorder(dailySales, leadTimeDays, currentStock, safetyDays, orderCycleDays) {
+  dailySales = num("Daily sales", dailySales, { exclusiveMin: 0 });
+  leadTimeDays = num("Lead time", leadTimeDays, { min: 0 });
+  currentStock = num("Current stock", currentStock, { min: 0, whole: true });
+  safetyDays = num("Safety days", safetyDays, { min: 0 });
+  orderCycleDays = num("Order cycle", orderCycleDays, { exclusiveMin: 0 });
+
+  var safetyStock = Math.ceil(dailySales * safetyDays);
+  var reorderPoint = Math.ceil(dailySales * leadTimeDays + safetyStock);
+  var daysOfCover = currentStock / dailySales;
+  var suggestedOrder = Math.max(0,
+    Math.ceil(dailySales * orderCycleDays + safetyStock - currentStock));
+  var daysUntilReorder = Math.max(0, (currentStock - reorderPoint) / dailySales);
+
+  return {
+    safety_stock: safetyStock,
+    reorder_point: reorderPoint,
+    days_of_cover: round2(daysOfCover),
+    suggested_order_qty: suggestedOrder,
+    days_until_reorder: round2(daysUntilReorder),
+    order_now: currentStock <= reorderPoint
+  };
+}
+
 /* ---- Browser UI (skipped when run under Node for testing) ---- */
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return "$" + n.toFixed(2); };
   var pct = function (n) { return n.toFixed(2) + "%"; };
-  var lastResults = { profit: "", ppc: "", title: "" };
+  var lastResults = { profit: "", ppc: "", title: "", inventory: "" };
 
   function readNumber(id) {
     var raw = $(id).value.trim();
@@ -227,6 +257,33 @@ if (typeof document !== "undefined") {
     }
   }
 
+  function updateInventory() {
+    var err = $("i-error");
+    try {
+      var r = calculateReorder(
+        readNumber("i-daily"), readNumber("i-lead"), readNumber("i-stock"),
+        readNumber("i-safety"), readNumber("i-cycle"));
+      err.textContent = "";
+      $("i-r-safety").textContent = r.safety_stock + " units";
+      $("i-r-reorder").textContent = r.reorder_point + " units";
+      $("i-r-cover").textContent = r.days_of_cover + " days";
+      $("i-r-order").textContent = r.suggested_order_qty + " units";
+      $("i-verdict").textContent = r.order_now
+        ? "Order now — stock is at or below your reorder point of " + r.reorder_point +
+          " units. Suggested order: " + r.suggested_order_qty + " units."
+        : "Stock is healthy. You will hit the reorder point (" + r.reorder_point +
+          " units) in about " + r.days_until_reorder + " days — plan to order then.";
+      lastResults.inventory =
+        "Inventory Reorder Calculator\nSafety stock: " + r.safety_stock + " units" +
+        "\nReorder point: " + r.reorder_point + " units" +
+        "\nDays of cover: " + r.days_of_cover + " days" +
+        "\nSuggested order quantity: " + r.suggested_order_qty + " units" +
+        "\nOrder now: " + (r.order_now ? "yes" : "no, in about " + r.days_until_reorder + " days");
+    } catch (e) {
+      err.textContent = e.message;
+    }
+  }
+
   function copyText(text, btn) {
     function done() {
       var old = btn.textContent;
@@ -256,6 +313,9 @@ if (typeof document !== "undefined") {
   ["t-title", "t-keywords", "t-max"].forEach(function (id) {
     $(id).addEventListener("input", updateTitle);
   });
+  ["i-daily", "i-lead", "i-stock", "i-safety", "i-cycle"].forEach(function (id) {
+    $(id).addEventListener("input", updateInventory);
+  });
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       copyText(lastResults[btn.getAttribute("data-copy")] || "", btn);
@@ -265,8 +325,9 @@ if (typeof document !== "undefined") {
   updateProfit();
   updatePPC();
   updateTitle();
+  updateInventory();
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { calculateProfit: calculateProfit, calculatePPC: calculatePPC, checkTitle: checkTitle };
+  module.exports = { calculateProfit: calculateProfit, calculatePPC: calculatePPC, checkTitle: checkTitle, calculateReorder: calculateReorder };
 }

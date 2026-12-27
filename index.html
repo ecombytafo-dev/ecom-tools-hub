@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ecom Tools Hub — Free Marketplace Seller Calculators</title>
-<meta name="description" content="Free browser tools for Amazon, Walmart, eBay, Shopify and TikTok Shop sellers: profit calculator, PPC metrics calculator and listing title checker. No install, no sign-up.">
+<meta name="description" content="Free browser tools for Amazon, Walmart, eBay, Shopify and TikTok Shop sellers: profit calculator, PPC metrics calculator, listing title checker and inventory reorder calculator. No install, no sign-up.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,11 +12,12 @@
   <div class="wrap">
     <p class="brand">ECOM BY TAFO</p>
     <h1>Ecom Tools Hub</h1>
-    <p class="tagline">Free, functional calculators for marketplace sellers — check your profit, PPC performance and listing title in seconds. No install, no sign-up, works right in your browser.</p>
+    <p class="tagline">Free, functional calculators for marketplace sellers — check your profit, PPC performance, listing title and reorder timing in seconds. No install, no sign-up, works right in your browser.</p>
     <nav class="tool-nav" aria-label="Tools">
       <a href="#profit">Profit Calculator</a>
       <a href="#ppc">PPC Metrics</a>
       <a href="#title">Title Checker</a>
+      <a href="#inventory">Reorder Calculator</a>
     </nav>
   </div>
 </header>
@@ -125,6 +126,42 @@
         </dl>
         <p class="verdict" id="t-verdict"></p>
         <button type="button" class="copy-btn" data-copy="title">Copy results</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Inventory reorder calculator -->
+  <section class="card" id="inventory">
+    <h2>4. Inventory Reorder Calculator</h2>
+    <p class="card-intro">Never stock out again: find your reorder point and suggested order quantity from daily sales, supplier lead time and a safety buffer. Safety stock = daily sales × safety days; reorder point = daily sales × lead time + safety stock; suggested order = daily sales × order cycle + safety stock − current stock.</p>
+    <div class="grid">
+      <div class="inputs">
+        <label>Average daily sales (units/day)
+          <input type="number" id="i-daily" value="20" min="0" step="0.1" inputmode="decimal">
+        </label>
+        <label>Supplier lead time (days)
+          <input type="number" id="i-lead" value="14" min="0" step="1" inputmode="numeric">
+        </label>
+        <label>Current stock (units)
+          <input type="number" id="i-stock" value="500" min="0" step="1" inputmode="numeric">
+        </label>
+        <label>Safety buffer (days of sales)
+          <input type="number" id="i-safety" value="7" min="0" step="1" inputmode="numeric">
+        </label>
+        <label>Order cycle (days of cover per order)
+          <input type="number" id="i-cycle" value="30" min="1" step="1" inputmode="numeric">
+        </label>
+        <p class="error" id="i-error" role="alert"></p>
+      </div>
+      <div class="results" aria-live="polite">
+        <dl>
+          <div><dt>Safety stock</dt><dd id="i-r-safety">—</dd></div>
+          <div class="highlight"><dt>Reorder point</dt><dd id="i-r-reorder">—</dd></div>
+          <div><dt>Days of cover left</dt><dd id="i-r-cover">—</dd></div>
+          <div><dt>Suggested order quantity</dt><dd id="i-r-order">—</dd></div>
+        </dl>
+        <p class="verdict" id="i-verdict"></p>
+        <button type="button" class="copy-btn" data-copy="inventory">Copy results</button>
       </div>
     </div>
   </section>

@@ -13,6 +13,7 @@ Sellers launch products without knowing their real per-unit profit, run ads with
 1. **Marketplace Profit Calculator** — profit per unit, margin, ROI and break-even ACOS after product cost, shipping, marketplace fees and ad spend.
 2. **PPC Metrics Calculator** — CTR, CPC, conversion rate, ACOS and ROAS from your campaign totals.
 3. **Listing Title Checker** — title length, missing target keywords (whole-word matching, so "cat" does not count inside "Category"), repeated-word/stuffing detection, and a 0–100 quality score.
+4. **Inventory Reorder Calculator** — safety stock, reorder point, days of cover and suggested order quantity, so you reorder before you stock out. Formula: safety stock = daily sales × safety days; reorder point = daily sales × lead time + safety stock; suggested order = daily sales × order cycle + safety stock − current stock (never below 0). Example: 20/day, 14-day lead time, 500 in stock, 7 safety days, 30-day cycle → safety stock **140**, reorder point **420**, **25 days** of cover, suggested order **240 units**.
 
 Results update live as you type, inputs are validated with clear messages, and each tool has a **Copy results** button for sharing numbers with a partner or client.
 
@@ -35,7 +36,7 @@ The same formulas also exist as Python CLI tools in this account: [marketplace-p
 
 ## Roadmap
 
-- [ ] Inventory reorder-point calculator
+- [x] Inventory reorder-point calculator
 - [ ] Keyword frequency helper
 - [ ] Dark-mode toggle
 - [ ] Saved scenarios (localStorage)
