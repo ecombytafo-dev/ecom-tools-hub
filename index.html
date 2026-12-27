@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecom Tools Hub — Free Marketplace Seller Calculators</title>
+<meta name="description" content="Free browser tools for Amazon, Walmart, eBay, Shopify and TikTok Shop sellers: profit calculator, PPC metrics calculator and listing title checker. No install, no sign-up.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">ECOM BY TAFO</p>
+    <h1>Ecom Tools Hub</h1>
+    <p class="tagline">Free, functional calculators for marketplace sellers — check your profit, PPC performance and listing title in seconds. No install, no sign-up, works right in your browser.</p>
+    <nav class="tool-nav" aria-label="Tools">
+      <a href="#profit">Profit Calculator</a>
+      <a href="#ppc">PPC Metrics</a>
+      <a href="#title">Title Checker</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Profit calculator -->
+  <section class="card" id="profit">
+    <h2>1. Marketplace Profit Calculator</h2>
+    <p class="card-intro">Before you launch a product, know your real profit per unit after product cost, shipping, marketplace fees and ads — plus the break-even ACOS you must stay under.</p>
+    <div class="grid">
+      <div class="inputs">
+        <label>Selling price ($)
+          <input type="number" id="p-price" value="29.99" min="0" step="0.01" inputmode="decimal">
+        </label>
+        <label>Product cost per unit ($)
+          <input type="number" id="p-cost" value="9.50" min="0" step="0.01" inputmode="decimal">
+        </label>
+        <label>Shipping / fulfilment per unit ($)
+          <input type="number" id="p-shipping" value="3.20" min="0" step="0.01" inputmode="decimal">
+        </label>
+        <label>Marketplace fee (%)
+          <input type="number" id="p-fee" value="15" min="0" max="100" step="0.1" inputmode="decimal">
+        </label>
+        <label>Ad spend per unit sold ($)
+          <input type="number" id="p-ads" value="2.00" min="0" step="0.01" inputmode="decimal">
+        </label>
+        <p class="error" id="p-error" role="alert"></p>
+      </div>
+      <div class="results" aria-live="polite">
+        <dl>
+          <div><dt>Marketplace fee</dt><dd id="p-r-fee">—</dd></div>
+          <div><dt>Total cost per unit</dt><dd id="p-r-total">—</dd></div>
+          <div class="highlight"><dt>Profit per unit</dt><dd id="p-r-profit">—</dd></div>
+          <div><dt>Margin</dt><dd id="p-r-margin">—</dd></div>
+          <div><dt>ROI</dt><dd id="p-r-roi">—</dd></div>
+          <div><dt>Break-even ACOS</dt><dd id="p-r-breakeven">—</dd></div>
+        </dl>
+        <p class="verdict" id="p-verdict"></p>
+        <button type="button" class="copy-btn" data-copy="profit">Copy results</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PPC metrics -->
+  <section class="card" id="ppc">
+    <h2>2. PPC Metrics Calculator</h2>
+    <p class="card-intro">The five numbers every marketplace advertiser checks daily: CTR, CPC, conversion rate, ACOS and ROAS — calculated instantly from your campaign totals.</p>
+    <div class="grid">
+      <div class="inputs">
+        <label>Impressions
+          <input type="number" id="a-impressions" value="10000" min="0" step="1" inputmode="numeric">
+        </label>
+        <label>Clicks
+          <input type="number" id="a-clicks" value="320" min="0" step="1" inputmode="numeric">
+        </label>
+        <label>Ad spend ($)
+          <input type="number" id="a-spend" value="256" min="0" step="0.01" inputmode="decimal">
+        </label>
+        <label>Orders from ads
+          <input type="number" id="a-orders" value="41" min="0" step="1" inputmode="numeric">
+        </label>
+        <label>Revenue from ads ($)
+          <input type="number" id="a-revenue" value="1229.59" min="0" step="0.01" inputmode="decimal">
+        </label>
+        <p class="error" id="a-error" role="alert"></p>
+      </div>
+      <div class="results" aria-live="polite">
+        <dl>
+          <div><dt>CTR (click-through rate)</dt><dd id="a-r-ctr">—</dd></div>
+          <div><dt>CPC (cost per click)</dt><dd id="a-r-cpc">—</dd></div>
+          <div><dt>Conversion rate</dt><dd id="a-r-cvr">—</dd></div>
+          <div class="highlight"><dt>ACOS</dt><dd id="a-r-acos">—</dd></div>
+          <div><dt>ROAS</dt><dd id="a-r-roas">—</dd></div>
+        </dl>
+        <p class="verdict" id="a-verdict"></p>
+        <button type="button" class="copy-btn" data-copy="ppc">Copy results</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Title checker -->
+  <section class="card" id="title">
+    <h2>3. Listing Title Checker</h2>
+    <p class="card-intro">Check a listing title for length, missing target keywords and keyword stuffing — with a simple 0–100 quality score. Keywords are matched as whole words, so "cat" does not count inside "Category".</p>
+    <div class="grid">
+      <div class="inputs">
+        <label>Listing title
+          <textarea id="t-title" rows="3">Stainless Steel Water Bottle 32oz Insulated Leak Proof for Gym and Travel</textarea>
+        </label>
+        <label>Target keywords (comma separated)
+          <input type="text" id="t-keywords" value="water bottle, insulated, 32oz">
+        </label>
+        <label>Maximum title length (characters)
+          <input type="number" id="t-max" value="200" min="1" step="1" inputmode="numeric">
+        </label>
+        <p class="error" id="t-error" role="alert"></p>
+      </div>
+      <div class="results" aria-live="polite">
+        <dl>
+          <div><dt>Length</dt><dd id="t-r-length">—</dd></div>
+          <div><dt>Word count</dt><dd id="t-r-words">—</dd></div>
+          <div><dt>Missing keywords</dt><dd id="t-r-missing">—</dd></div>
+          <div><dt>Repeated words (3+ times)</dt><dd id="t-r-repeated">—</dd></div>
+          <div class="highlight"><dt>Quality score</dt><dd id="t-r-score">—</dd></div>
+        </dl>
+        <p class="verdict" id="t-verdict"></p>
+        <button type="button" class="copy-btn" data-copy="title">Copy results</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built by <strong>Tafazul Khan</strong> — Founder, Ecom by Tafo. Marketplace specialist for Walmart, Amazon, eBay, Shopify &amp; TikTok Shop.</p>
+    <p>
+      <a href="https://www.linkedin.com/in/tafazul">LinkedIn</a> ·
+      <a href="https://x.com/EcomByTafo">X / Twitter</a> ·
+      <a href="https://github.com/ecombytafo-dev">GitHub</a>
+    </p>
+    <p class="small">Free to use. If these tools helped you, a star on GitHub helps other sellers find them.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
