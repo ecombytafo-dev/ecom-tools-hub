@@ -17,6 +17,7 @@ Sellers launch products without knowing their real per-unit profit, run ads with
 5. **Target Margin Price Calculator** — the selling price needed to hold your target margin after cost, shipping, fee % and ad %. Example: cost $9.50, shipping $3.20, fee 15%, ads 10%, target 30% → price **$28.22**, profit **$8.47**.
 6. **Discount Impact Calculator** — profit before/after a discount and the extra units needed to match profit. Example: $29.99 at 20% off, $12.70 unit cost, 15% fee → **$23.99**, profit $12.79 → $7.69, **+66.27%** more units needed.
 7. **Keyword Frequency Checker** — paste listing copy and target keywords to see word count, top words/phrases with density, missing keywords and keyword-stuffing warnings (whole-word matching, so "cat" does not count inside "Category"). Example: the built-in 48-word bottle listing → top word **bottle 3x (6.25%)**, top phrase **water bottle 2x (4.17%)**, **"bpa free" missing**, no stuffing warnings.
+8. **Amazon Fee Estimator** — referral fee by category %, FBA fulfilment fee by size tier and monthly storage estimate, with total fees and net before/after product cost. Example: $29.99 Home & Kitchen, large standard, 0.10 cu ft → referral **$4.50**, fulfilment **$5.40**, storage **$0.09**, total **$9.99 (33.30% of price)**, net **$20.00**. Rates are editable estimates — confirm in Seller Central.
 
 Each tool is accompanied by a short 'Beyond the calculator' note on the wider factors experienced sellers review — returns, search-term performance, seasonality and more. The page also introduces Ecom by Tafo's marketplace services, a five-point launch checklist and seller FAQs.
 
@@ -37,7 +38,7 @@ cd ecom-tools-hub
 python3 -m http.server 8000   # visit http://localhost:8000
 ```
 
-The same formulas also exist as Python CLI tools in this account: [marketplace-profit-calculator](https://github.com/ecombytafo-dev/marketplace-profit-calculator), [ppc-metrics-calculator](https://github.com/ecombytafo-dev/ppc-metrics-calculator) and [listing-title-checker](https://github.com/ecombytafo-dev/listing-title-checker), [inventory-reorder-calculator](https://github.com/ecombytafo-dev/inventory-reorder-calculator) and [keyword-frequency-helper](https://github.com/ecombytafo-dev/keyword-frequency-helper).
+The same formulas also exist as Python CLI tools in this account: [marketplace-profit-calculator](https://github.com/ecombytafo-dev/marketplace-profit-calculator), [ppc-metrics-calculator](https://github.com/ecombytafo-dev/ppc-metrics-calculator) and [listing-title-checker](https://github.com/ecombytafo-dev/listing-title-checker), [inventory-reorder-calculator](https://github.com/ecombytafo-dev/inventory-reorder-calculator) and [keyword-frequency-helper](https://github.com/ecombytafo-dev/keyword-frequency-helper) and [amazon-fee-estimator](https://github.com/ecombytafo-dev/amazon-fee-estimator).
 
 ## Roadmap
 
@@ -45,6 +46,7 @@ The same formulas also exist as Python CLI tools in this account: [marketplace-p
 - [x] Target-margin pricing + discount impact calculators
 - [x] Services, launch checklist and FAQ sections
 - [x] Keyword frequency checker (tool 7)
+- [x] Amazon fee estimator (tool 8) + About Me portfolio page (about.html)
 - [ ] Dark-mode toggle
 - [ ] Saved scenarios (localStorage)
 

@@ -318,12 +318,40 @@ function analyseKeywords(text, keywords, topN, stuffingThreshold) {
   };
 }
 
+
+/* ---- 8. Amazon fee estimator (matches amazon-fee-estimator Python) ---- */
+function estimateAmazonFees(price, referralPercent, fulfilmentFee, cubicFeet,
+                            storageMonths, storageRate, productCost) {
+  price = num("Selling price", price, { exclusiveMin: 0 });
+  referralPercent = num("Referral fee %", referralPercent, { min: 0, max: 100 });
+  fulfilmentFee = num("Fulfilment fee", fulfilmentFee, { min: 0 });
+  cubicFeet = num("Packaged volume", cubicFeet, { min: 0 });
+  storageMonths = num("Months in storage", storageMonths, { min: 0 });
+  storageRate = num("Storage rate", storageRate, { min: 0 });
+  productCost = num("Product cost", productCost === undefined ? 0 : productCost, { min: 0 });
+
+  var referralFee = price * referralPercent / 100;
+  var storageFee = cubicFeet * storageRate * storageMonths;
+  var totalFees = referralFee + fulfilmentFee + storageFee;
+  var net = price - totalFees;
+
+  return {
+    referral_fee: round2(referralFee),
+    fulfilment_fee: round2(fulfilmentFee),
+    storage_fee: round2(storageFee),
+    total_fees: round2(totalFees),
+    fee_percent_of_price: round2(totalFees / price * 100),
+    net_before_product_cost: round2(net),
+    profit_after_product_cost: round2(net - productCost)
+  };
+}
+
 /* ---- Browser UI (skipped when run under Node for testing) ---- */
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return "$" + n.toFixed(2); };
   var pct = function (n) { return n.toFixed(2) + "%"; };
-  var lastResults = { profit: "", ppc: "", title: "", inventory: "", pricing: "", discount: "", keywords: "" };
+  var lastResults = { profit: "", ppc: "", title: "", inventory: "", pricing: "", discount: "", keywords: "", fees: "" };
 
   function readNumber(id) {
     var raw = $(id).value.trim();
@@ -525,6 +553,38 @@ if (typeof document !== "undefined") {
     } catch (e) { err.textContent = e.message; }
   }
 
+
+  function updateFees() {
+    var err = $("f-error");
+    try {
+      var r = estimateAmazonFees(
+        readNumber("f-price"), readNumber("f-referral"),
+        readNumber("f-fulfilment"), readNumber("f-volume"),
+        readNumber("f-months"), readNumber("f-storage-rate"),
+        readNumber("f-cost"));
+      err.textContent = "";
+      $("f-r-total").textContent = money(r.total_fees);
+      $("f-r-referral").textContent = money(r.referral_fee);
+      $("f-r-fulfilment").textContent = money(r.fulfilment_fee);
+      $("f-r-storage").textContent = money(r.storage_fee);
+      $("f-r-percent").textContent = pct(r.fee_percent_of_price);
+      $("f-r-net").textContent = money(r.net_before_product_cost);
+      $("f-r-profit").textContent = money(r.profit_after_product_cost);
+      $("f-verdict").textContent = r.profit_after_product_cost <= 0
+        ? "At this price, Amazon fees and product cost leave no profit — raise the price, cut costs, or rethink the product."
+        : "Amazon fees take " + pct(r.fee_percent_of_price) +
+          " of your price. Confirm current rates in Seller Central before launching.";
+      lastResults.fees =
+        "Amazon Fee Estimator\nTotal fees: " + money(r.total_fees) +
+        " (" + pct(r.fee_percent_of_price) + " of price)" +
+        "\nReferral fee: " + money(r.referral_fee) +
+        "\nFBA fulfilment fee: " + money(r.fulfilment_fee) +
+        "\nStorage estimate: " + money(r.storage_fee) +
+        "\nNet before product cost: " + money(r.net_before_product_cost) +
+        "\nProfit after product cost: " + money(r.profit_after_product_cost);
+    } catch (e) { err.textContent = e.message; }
+  }
+
   function copyText(text, btn) {
     function done() {
       var old = btn.textContent;
@@ -545,6 +605,8 @@ if (typeof document !== "undefined") {
     }
   }
 
+  var hasTools = !!$("p-price");
+  if (hasTools) {
   ["p-price", "p-cost", "p-shipping", "p-fee", "p-ads"].forEach(function (id) {
     $(id).addEventListener("input", updateProfit);
   });
@@ -565,6 +627,16 @@ if (typeof document !== "undefined") {
   });
   ["k-text", "k-keywords"].forEach(function (id) {
     $(id).addEventListener("input", updateKeywords);
+  });
+  ["f-price", "f-referral", "f-fulfilment", "f-volume", "f-months",
+   "f-storage-rate", "f-cost"].forEach(function (id) {
+    $(id).addEventListener("input", updateFees);
+  });
+  $("f-category").addEventListener("change", function () {
+    $("f-referral").value = this.value; updateFees();
+  });
+  $("f-tier").addEventListener("change", function () {
+    $("f-fulfilment").value = this.value; updateFees();
   });
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -592,6 +664,7 @@ if (typeof document !== "undefined") {
   if (searchInput && searchForm) {
     searchInput.addEventListener("input", filterTools);
     searchForm.addEventListener("submit", function (e) {
+      if (!document.querySelector(".tool-section")) { return; } /* about page: submit to index.html */
       e.preventDefault();
       filterTools();
       var first = document.querySelector(".tool-section:not([style*='none'])");
@@ -606,6 +679,8 @@ if (typeof document !== "undefined") {
   updatePricing();
   updateDiscount();
   updateKeywords();
+  updateFees();
+  }
 }
 
 if (typeof module !== "undefined" && module.exports) {
@@ -646,6 +721,29 @@ function attribution() {
 
 function initGrowth() {
   var attr = attribution();
+
+  /* --- floating back-to-top button (both pages) --- */
+  var toTop = document.getElementById("back-to-top-btn");
+  if (toTop) {
+    var ticking = false;
+    function toggleToTop() {
+      var show = window.scrollY > 600;
+      if (show && toTop.hidden) { toTop.hidden = false; }
+      /* next frame so the fade/slide transition runs */
+      requestAnimationFrame(function () { toTop.classList.toggle("visible", show); });
+      if (!show) { setTimeout(function () { if (window.scrollY <= 600) { toTop.hidden = true; } }, 300); }
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(toggleToTop); }
+    }, { passive: true });
+    toggleToTop();
+    toTop.addEventListener("click", function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      trackEvent("back-to-top");
+    });
+  }
   var lastTool = "unknown";
   var engagedAt = null;
   var popupTimer = null;
