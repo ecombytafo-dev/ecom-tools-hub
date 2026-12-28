@@ -605,47 +605,40 @@ if (typeof document !== "undefined") {
     }
   }
 
-  var hasTools = !!$("p-price");
-  if (hasTools) {
-  ["p-price", "p-cost", "p-shipping", "p-fee", "p-ads"].forEach(function (id) {
-    $(id).addEventListener("input", updateProfit);
-  });
-  ["a-impressions", "a-clicks", "a-spend", "a-orders", "a-revenue"].forEach(function (id) {
-    $(id).addEventListener("input", updatePPC);
-  });
-  ["t-title", "t-keywords", "t-max"].forEach(function (id) {
-    $(id).addEventListener("input", updateTitle);
-  });
-  ["i-daily", "i-lead", "i-stock", "i-safety", "i-cycle"].forEach(function (id) {
-    $(id).addEventListener("input", updateInventory);
-  });
-  ["m-cost", "m-shipping", "m-fee", "m-ads", "m-target"].forEach(function (id) {
-    $(id).addEventListener("input", updatePricing);
-  });
-  ["d-price", "d-discount", "d-cost", "d-fee"].forEach(function (id) {
-    $(id).addEventListener("input", updateDiscount);
-  });
-  ["k-text", "k-keywords"].forEach(function (id) {
-    $(id).addEventListener("input", updateKeywords);
-  });
-  ["f-price", "f-referral", "f-fulfilment", "f-volume", "f-months",
-   "f-storage-rate", "f-cost"].forEach(function (id) {
-    $(id).addEventListener("input", updateFees);
-  });
-  $("f-category").addEventListener("change", function () {
-    $("f-referral").value = this.value; updateFees();
-  });
-  $("f-tier").addEventListener("change", function () {
-    $("f-fulfilment").value = this.value; updateFees();
-  });
+  /* Category pages carry only their own tools: bind + run each calculator
+     only when its inputs exist on this page. */
+  function bind(ids, fn) {
+    if (!ids.every(function (id) { return $(id); })) { return; }
+    ids.forEach(function (id) { $(id).addEventListener("input", fn); });
+    fn();
+  }
+  bind(["p-price", "p-cost", "p-shipping", "p-fee", "p-ads"], updateProfit);
+  bind(["a-impressions", "a-clicks", "a-spend", "a-orders", "a-revenue"], updatePPC);
+  bind(["t-title", "t-keywords", "t-max"], updateTitle);
+  bind(["i-daily", "i-lead", "i-stock", "i-safety", "i-cycle"], updateInventory);
+  bind(["m-cost", "m-shipping", "m-fee", "m-ads", "m-target"], updatePricing);
+  bind(["d-price", "d-discount", "d-cost", "d-fee"], updateDiscount);
+  bind(["k-text", "k-keywords"], updateKeywords);
+  bind(["f-price", "f-referral", "f-fulfilment", "f-volume", "f-months",
+        "f-storage-rate", "f-cost"], updateFees);
+  if ($("f-category")) {
+    $("f-category").addEventListener("change", function () {
+      $("f-referral").value = this.value; updateFees();
+    });
+  }
+  if ($("f-tier")) {
+    $("f-tier").addEventListener("change", function () {
+      $("f-fulfilment").value = this.value; updateFees();
+    });
+  }
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       copyText(lastResults[btn.getAttribute("data-copy")] || "", btn);
     });
   });
 
-  /* Header search: filters listing cards + calculator sections as you type;
-     submitting jumps to the first matching tool. */
+  /* Header search: filters category cards (home) or tool sections
+     (category pages) as you type; submitting jumps to the first match. */
   var searchInput = $("tool-search");
   var searchForm = $("tool-search-form");
   var noResults = $("no-results");
@@ -656,30 +649,22 @@ if (typeof document !== "undefined") {
       var match = !q || el.getAttribute("data-search").indexOf(q) !== -1 ||
         el.textContent.toLowerCase().indexOf(q) !== -1;
       el.style.display = match ? "" : "none";
-      if (match && el.classList.contains("tool-section")) { visible++; }
+      if (match) { visible++; }
     });
     if (noResults) { noResults.hidden = visible !== 0; }
     return visible;
   }
   if (searchInput && searchForm) {
+    var qParam = new URLSearchParams(window.location.search).get("q");
+    if (qParam) { searchInput.value = qParam; filterTools(); }
     searchInput.addEventListener("input", filterTools);
     searchForm.addEventListener("submit", function (e) {
-      if (!document.querySelector(".tool-section")) { return; } /* about page: submit to index.html */
+      if (!document.querySelector("[data-search]")) { return; }
       e.preventDefault();
       filterTools();
-      var first = document.querySelector(".tool-section:not([style*='none'])");
+      var first = document.querySelector("[data-search]:not([style*='none'])");
       if (first) { first.scrollIntoView({ behavior: "smooth" }); }
     });
-  }
-
-  updateProfit();
-  updatePPC();
-  updateTitle();
-  updateInventory();
-  updatePricing();
-  updateDiscount();
-  updateKeywords();
-  updateFees();
   }
 }
 
@@ -883,3 +868,22 @@ if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", initGrowth);
   } else { initGrowth(); }
 }
+
+/* ===== Scroll reveal (fade-up) ===== */
+(function () {
+  if (typeof document === "undefined") { return; }
+  document.documentElement.classList.add("js-reveal");
+  var els = document.querySelectorAll(".reveal");
+  if (!els.length) { return; }
+  if (!("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    els.forEach(function (el) { el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
