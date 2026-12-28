@@ -39,12 +39,16 @@ a { color: var(--link); }
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 8px 16px;
 }
-.logo { color: #fff; text-decoration: none; display: flex; flex-direction: column; line-height: 1; padding: 4px 6px; border: 1px solid transparent; border-radius: 3px; flex: 0 0 auto; }
+.logo { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; flex: 0 0 auto; }
+.logo-badge { display: block; width: 46px; height: 46px; max-width: 46px; flex: 0 0 auto; }
+.logo-word { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .logo:hover { border-color: #fff; }
-.logo-text { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+.logo-text { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; white-space: nowrap; }
 .logo-accent { color: var(--spark); }
-.logo-smile { display: block; width: 104px; max-width: 104px; height: 12px; margin-top: 1px; flex: 0 0 auto; }
-.logo-sub { font-size: 11px; color: #ccc; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+.logo-sub { font-size: 10.5px; font-weight: 700; color: #ffc220; letter-spacing: 3.5px; text-transform: uppercase; white-space: nowrap; }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; }
+.footer-badge { display: block; width: 40px; height: 40px; max-width: 40px; flex: 0 0 auto; }
+.footer-logo-text { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: #fff; white-space: nowrap; }
 
 .deliver { display: flex; align-items: center; gap: 4px; padding: 4px 6px; border: 1px solid transparent; border-radius: 3px; flex: 0 0 auto; }
 .deliver:hover { border-color: #fff; }
@@ -239,10 +243,10 @@ footer { margin-top: 26px; }
   .wrap { padding: 0 12px; }
   /* Header: logo left, star right, search full-width row below */
   .topbar { padding: 8px 12px 10px; gap: 8px; row-gap: 10px; }
-  .logo { padding: 2px 4px; max-width: 150px; }
-  .logo-text { font-size: 21px; }
-  .logo-smile { width: 92px; max-width: 92px; height: 11px; }
-  .logo-sub { font-size: 10px; }
+  .logo { padding: 2px 4px; gap: 8px; }
+  .logo-badge { width: 40px; height: 40px; max-width: 40px; }
+  .logo-text { font-size: 20px; }
+  .logo-sub { font-size: 9.5px; letter-spacing: 3px; }
   .deliver { display: none; }
   .top-actions { margin-left: auto; gap: 2px; flex-wrap: nowrap; }
   .top-action:not(.star-link) { display: none; }
@@ -400,8 +404,9 @@ section[id], main[id], .card[id], .deals[id] { scroll-margin-top: 84px; }
   .subnav a, .subnav-deal { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (max-width: 380px) {
-  .logo-text { font-size: 19px; }
-  .logo-smile { width: 84px; max-width: 84px; }
+  .logo-badge { width: 36px; height: 36px; max-width: 36px; }
+  .logo-text { font-size: 18px; }
+  .logo-sub { font-size: 9px; letter-spacing: 2.6px; }
   .hero h1 { font-size: 26px; }
   .section-title { font-size: 18px; }
   .buybox-amount { font-size: 27px; }
@@ -432,9 +437,10 @@ section[id], main[id], .card[id], .deals[id] { scroll-margin-top: 84px; }
   footer { display: none; }
 }
 
-/* ===== 30/70 sections: missing-insight panels, services, checklist, FAQ, CTA ===== */
+/* ===== Beyond-the-calculator panels, services, checklist, FAQ, CTA ===== */
 .art-pricing { background: linear-gradient(135deg, #5b2a86, #8e44ad); }
 .art-discount { background: linear-gradient(135deg, #b12704, #e77600); }
+.art-keywords { background: linear-gradient(135deg, #0e2238, #0071ce); }
 .missing-panel {
   margin-top: 22px; border: 1.5px dashed #e3a008; border-radius: 10px;
   background: linear-gradient(180deg, #fff8e6, #fffdf4); padding: 18px 20px;

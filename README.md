@@ -16,8 +16,9 @@ Sellers launch products without knowing their real per-unit profit, run ads with
 4. **Inventory Reorder Calculator** — safety stock, reorder point, days of cover and suggested order quantity, so you reorder before you stock out. Formula: safety stock = daily sales × safety days; reorder point = daily sales × lead time + safety stock; suggested order = daily sales × order cycle + safety stock − current stock (never below 0). Example: 20/day, 14-day lead time, 500 in stock, 7 safety days, 30-day cycle → safety stock **140**, reorder point **420**, **25 days** of cover, suggested order **240 units**.
 5. **Target Margin Price Calculator** — the selling price needed to hold your target margin after cost, shipping, fee % and ad %. Example: cost $9.50, shipping $3.20, fee 15%, ads 10%, target 30% → price **$28.22**, profit **$8.47**.
 6. **Discount Impact Calculator** — profit before/after a discount and the extra units needed to match profit. Example: $29.99 at 20% off, $12.70 unit cost, 15% fee → **$23.99**, profit $12.79 → $7.69, **+66.27%** more units needed.
+7. **Keyword Frequency Checker** — paste listing copy and target keywords to see word count, top words/phrases with density, missing keywords and keyword-stuffing warnings (whole-word matching, so "cat" does not count inside "Category"). Example: the built-in 48-word bottle listing → top word **bottle 3x (6.25%)**, top phrase **water bottle 2x (4.17%)**, **"bpa free" missing**, no stuffing warnings.
 
-Each tool also lists what its number *doesn't* tell you — the next-level checks (returns, search-term waste, seasonality…) that need a human review. Services, a free 5-point launch checklist and seller FAQs are on the page too.
+Each tool is accompanied by a short 'Beyond the calculator' note on the wider factors experienced sellers review — returns, search-term performance, seasonality and more. The page also introduces Ecom by Tafo's marketplace services, a five-point launch checklist and seller FAQs.
 
 Results update live as you type, inputs are validated with clear messages, and each tool has a **Copy results** button for sharing numbers with a partner or client.
 
@@ -36,14 +37,14 @@ cd ecom-tools-hub
 python3 -m http.server 8000   # visit http://localhost:8000
 ```
 
-The same formulas also exist as Python CLI tools in this account: [marketplace-profit-calculator](https://github.com/ecombytafo-dev/marketplace-profit-calculator), [ppc-metrics-calculator](https://github.com/ecombytafo-dev/ppc-metrics-calculator) and [listing-title-checker](https://github.com/ecombytafo-dev/listing-title-checker).
+The same formulas also exist as Python CLI tools in this account: [marketplace-profit-calculator](https://github.com/ecombytafo-dev/marketplace-profit-calculator), [ppc-metrics-calculator](https://github.com/ecombytafo-dev/ppc-metrics-calculator) and [listing-title-checker](https://github.com/ecombytafo-dev/listing-title-checker), [inventory-reorder-calculator](https://github.com/ecombytafo-dev/inventory-reorder-calculator) and [keyword-frequency-helper](https://github.com/ecombytafo-dev/keyword-frequency-helper).
 
 ## Roadmap
 
 - [x] Inventory reorder-point calculator
 - [x] Target-margin pricing + discount impact calculators
 - [x] Services, launch checklist and FAQ sections
-- [ ] Keyword frequency helper
+- [x] Keyword frequency checker (tool 7)
 - [ ] Dark-mode toggle
 - [ ] Saved scenarios (localStorage)
 

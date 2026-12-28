@@ -1,7 +1,7 @@
 "use strict";
 /* Ecom Tools Hub — vanilla JS, no dependencies.
    Formulas match the Python projects in this GitHub account:
-   marketplace-profit-calculator, ppc-metrics-calculator, listing-title-checker. */
+   marketplace-profit-calculator, ppc-metrics-calculator, listing-title-checker, keyword-frequency-helper. */
 
 function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
@@ -101,7 +101,7 @@ function checkTitle(title, keywords, maxLength) {
 
   title = title.trim();
   var words = title.toLowerCase().match(/[a-z0-9]+/g) || [];
-  var counts = {};
+  var counts = Object.create(null);
   words.forEach(function (w) { counts[w] = (counts[w] || 0) + 1; });
   var repeated = Object.keys(counts).filter(function (w) {
     return counts[w] > MAX_WORD_REPEATS;
@@ -200,12 +200,130 @@ function calculateDiscount(price, discountPercent, unitCost, feePercent) {
   };
 }
 
+/* ---- 7. Keyword frequency checker ----
+   Mirrors keyword-frequency-helper (Python): stopwords excluded from
+   top words/phrases, whole-word keyword matching, stuffing flagged
+   only at 4+ uses above the density threshold (default 3%). */
+var STOPWORDS = Object.create(null);
+("a an and are as at be by for from has have in is it its of on or our " +
+ "that the this to with you your").split(" ").forEach(function (w) { STOPWORDS[w] = true; });
+var MIN_STUFFING_COUNT = 4;
+var DEFAULT_STUFFING_THRESHOLD = 3.0;
+
+function analyseKeywords(text, keywords, topN, stuffingThreshold) {
+  if (typeof text !== "string" || !text.trim()) {
+    throw new Error("Listing text must not be empty.");
+  }
+  if (!Array.isArray(keywords)) { throw new Error("Keywords must be a list."); }
+  topN = topN === undefined ? 10 : topN;
+  if (typeof topN !== "number" || Math.floor(topN) !== topN || topN <= 0) {
+    throw new Error("Top count must be a positive whole number.");
+  }
+  stuffingThreshold = stuffingThreshold === undefined
+    ? DEFAULT_STUFFING_THRESHOLD : stuffingThreshold;
+  if (typeof stuffingThreshold !== "number" || !isFinite(stuffingThreshold) ||
+      stuffingThreshold <= 0 || stuffingThreshold > 100) {
+    throw new Error("Stuffing threshold must be a number between 0 and 100.");
+  }
+  var clean = [];
+  keywords.forEach(function (k) {
+    if (typeof k !== "string" || !k.trim()) {
+      throw new Error("Each keyword must be non-empty.");
+    }
+    var trimmed = k.trim();
+    var exists = clean.some(function (c) { return c.toLowerCase() === trimmed.toLowerCase(); });
+    if (!exists) { clean.push(trimmed); }
+  });
+
+  var words = text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  if (!words.length) { throw new Error("Listing text must contain at least one word."); }
+  var wordCount = words.length;
+  var counts = Object.create(null), order = [];
+  words.forEach(function (w) {
+    if (!counts[w]) { order.push(w); }
+    counts[w] = (counts[w] || 0) + 1;
+  });
+  var uniqueCount = Object.keys(counts).length;
+  var sentences = text.split(/[.!?]+/).filter(function (s) { return s.trim(); });
+  var sentenceCount = Math.max(1, sentences.length);
+  function density(c) { return round2(c / wordCount * 100); }
+  function byCountThenFirstSeen(a, b) {
+    return counts[b] - counts[a] || order.indexOf(a) - order.indexOf(b);
+  }
+
+  var contentWords = Object.keys(counts).filter(function (w) { return !STOPWORDS[w]; });
+  var topWords = contentWords.slice().sort(byCountThenFirstSeen).slice(0, topN)
+    .map(function (w) { return { word: w, count: counts[w], density_percent: density(counts[w]) }; });
+
+  var bigramCounts = Object.create(null), bigramOrder = [];
+  for (var i = 0; i + 1 < words.length; i++) {
+    if (STOPWORDS[words[i]] || STOPWORDS[words[i + 1]]) { continue; }
+    var phrase = words[i] + " " + words[i + 1];
+    if (!bigramCounts[phrase]) { bigramOrder.push(phrase); }
+    bigramCounts[phrase] = (bigramCounts[phrase] || 0) + 1;
+  }
+  var topPhrases = Object.keys(bigramCounts)
+    .sort(function (a, b) {
+      return bigramCounts[b] - bigramCounts[a] ||
+        bigramOrder.indexOf(a) - bigramOrder.indexOf(b);
+    })
+    .slice(0, topN)
+    .filter(function (p) { return bigramCounts[p] > 1; })
+    .map(function (p) {
+      return { phrase: p, count: bigramCounts[p], density_percent: density(bigramCounts[p]) };
+    });
+
+  var normalisedText = text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  var keywordReport = clean.map(function (k) {
+    var phrase = k.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    var matches = phrase
+      ? normalisedText.match(new RegExp("\\b" + escapeRegExp(phrase) + "\\b", "g"))
+      : null;
+    var count = matches ? matches.length : 0;
+    return { keyword: k, count: count, density_percent: density(count), present: count > 0 };
+  });
+
+  var warnings = [];
+  contentWords.forEach(function (w) {
+    if (counts[w] >= MIN_STUFFING_COUNT && density(counts[w]) > stuffingThreshold) {
+      warnings.push("\"" + w + "\" appears " + counts[w] + " times (" +
+        density(counts[w]) + "% density) — possible keyword stuffing");
+    }
+  });
+  keywordReport.forEach(function (e) {
+    var phrase = e.keyword.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (e.count >= MIN_STUFFING_COUNT && e.density_percent > stuffingThreshold &&
+        !counts[phrase]) {
+      warnings.push("keyword \"" + e.keyword + "\" appears " + e.count +
+        " times (" + e.density_percent + "% density) — possible keyword stuffing");
+    }
+  });
+
+  var totalLength = words.reduce(function (sum, w) { return sum + w.length; }, 0);
+  return {
+    word_count: wordCount,
+    unique_word_count: uniqueCount,
+    unique_ratio_percent: round2(uniqueCount / wordCount * 100),
+    avg_word_length: round2(totalLength / wordCount),
+    sentence_count: sentenceCount,
+    avg_words_per_sentence: round2(wordCount / sentenceCount),
+    top_words: topWords,
+    top_phrases: topPhrases,
+    keyword_report: keywordReport,
+    present_keywords: keywordReport.filter(function (e) { return e.present; })
+      .map(function (e) { return e.keyword; }),
+    missing_keywords: keywordReport.filter(function (e) { return !e.present; })
+      .map(function (e) { return e.keyword; }),
+    stuffing_warnings: warnings
+  };
+}
+
 /* ---- Browser UI (skipped when run under Node for testing) ---- */
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return "$" + n.toFixed(2); };
   var pct = function (n) { return n.toFixed(2) + "%"; };
-  var lastResults = { profit: "", ppc: "", title: "", inventory: "", pricing: "", discount: "" };
+  var lastResults = { profit: "", ppc: "", title: "", inventory: "", pricing: "", discount: "", keywords: "" };
 
   function readNumber(id) {
     var raw = $(id).value.trim();
@@ -366,6 +484,47 @@ if (typeof document !== "undefined") {
     } catch (e) { err.textContent = e.message; }
   }
 
+  function updateKeywords() {
+    var err = $("k-error");
+    try {
+      var keywords = $("k-keywords").value.split(",")
+        .map(function (k) { return k.trim(); })
+        .filter(function (k) { return k.length > 0; });
+      var r = analyseKeywords($("k-text").value, keywords);
+      err.textContent = "";
+      var topWords = r.top_words.slice(0, 5).map(function (e) {
+        return e.word + " " + e.count + "x (" + pct(e.density_percent) + ")";
+      }).join(", ") || "none";
+      var topPhrases = r.top_phrases.slice(0, 5).map(function (e) {
+        return e.phrase + " " + e.count + "x (" + pct(e.density_percent) + ")";
+      }).join(", ") || "none repeated";
+      $("k-r-words").textContent = String(r.word_count);
+      $("k-r-unique").textContent = r.unique_word_count +
+        " (" + pct(r.unique_ratio_percent) + " unique)";
+      $("k-r-top").textContent = topWords;
+      $("k-r-phrases").textContent = topPhrases;
+      $("k-r-missing").textContent = r.missing_keywords.length
+        ? r.missing_keywords.join(", ") : "none";
+      $("k-r-stuffing").textContent = r.stuffing_warnings.length
+        ? r.stuffing_warnings.join("; ") : "none — density looks natural";
+      $("k-verdict").textContent = r.stuffing_warnings.length
+        ? "Density is crossing into stuffing — trim the repeated words so the copy reads naturally."
+        : r.missing_keywords.length
+          ? "No stuffing, but " + r.missing_keywords.join(", ") +
+            (r.missing_keywords.length > 1
+              ? " are missing — add them to your bullets if they are true for the product."
+              : " is missing — add it to a bullet if it is true for the product.")
+          : "All target keywords are present and density looks natural.";
+      lastResults.keywords =
+        "Keyword Frequency Checker\nWords: " + r.word_count +
+        " (" + r.unique_word_count + " unique, " + pct(r.unique_ratio_percent) + ")" +
+        "\nTop words: " + topWords +
+        "\nTop phrases: " + topPhrases +
+        "\nMissing keywords: " + (r.missing_keywords.join(", ") || "none") +
+        "\nStuffing warnings: " + (r.stuffing_warnings.join("; ") || "none");
+    } catch (e) { err.textContent = e.message; }
+  }
+
   function copyText(text, btn) {
     function done() {
       var old = btn.textContent;
@@ -403,6 +562,9 @@ if (typeof document !== "undefined") {
   });
   ["d-price", "d-discount", "d-cost", "d-fee"].forEach(function (id) {
     $(id).addEventListener("input", updateDiscount);
+  });
+  ["k-text", "k-keywords"].forEach(function (id) {
+    $(id).addEventListener("input", updateKeywords);
   });
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -443,10 +605,11 @@ if (typeof document !== "undefined") {
   updateInventory();
   updatePricing();
   updateDiscount();
+  updateKeywords();
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { calculateProfit: calculateProfit, calculatePPC: calculatePPC, checkTitle: checkTitle, calculateReorder: calculateReorder, calculateTargetPrice: calculateTargetPrice, calculateDiscount: calculateDiscount };
+  module.exports = { calculateProfit: calculateProfit, calculatePPC: calculatePPC, checkTitle: checkTitle, calculateReorder: calculateReorder, calculateTargetPrice: calculateTargetPrice, calculateDiscount: calculateDiscount, analyseKeywords: analyseKeywords };
 }
 
 /* ===== Analytics + subscribe (v6) =====

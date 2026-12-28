@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="Ecom by Tafo — Tools Hub">
+  <title>Ecom by Tafo — Tools Hub</title>
+  <g transform="translate(8,8) scale(1.25)">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#0E2238" stroke="#FFC220" stroke-width="2"/>
+  <rect x="8" y="8" width="48" height="48" rx="9" fill="none" stroke="#2C4258" stroke-width="1"/>
+  <!-- E: stem + 3 arms, stroke unit 5, on 4-unit grid -->
+  <g fill="#FFC220">
+    <rect x="14" y="18" width="5" height="24"/>
+    <rect x="14" y="18" width="12" height="5"/>
+    <rect x="14" y="27.5" width="10" height="5"/>
+    <rect x="14" y="37" width="12" height="5"/>
+    <!-- T: cap + centred stem -->
+    <rect x="34" y="18" width="16" height="5"/>
+    <rect x="39.5" y="18" width="5" height="24"/>
+  </g>
+  <!-- growth swoosh: 1x stroke, arrow = upward sales -->
+  <path d="M16 48 Q32 56 45 47" fill="none" stroke="#FF7A00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42.5 41.5 L52 45.5 L44.5 52 Z" fill="#FF7A00"/>
+  </g>
+  <text x="108" y="50" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5" fill="#0E2238">ecom <tspan fill="#B77900">by</tspan> tafo</text>
+  <text x="110" y="76" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="6" fill="#5B6B7A">TOOLS HUB</text>
+</svg>
